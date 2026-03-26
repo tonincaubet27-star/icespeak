@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IceSpeak — Learn English. Play Better.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+/* ════════════════════════════════════════
+   ICESPEAK V4 · ROUGE × NOIR × BLANC
+   Bebas Neue (display) · DM Sans (corps)
+   Space Mono (données)
+════════════════════════════════════════ */
+:root {
+  --bg:      #0a0a0a;
+  --card:    #111111;
+  --card2:   #181818;
+  --border:  rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --red:     #e8151a;
+  --red-dim: #8a0d10;
+  --white:   #f5f5f5;
+  --gray:    #888888;
+  --gray2:   #444444;
+  --black:   #0a0a0a;
+  --green:   #22c55e;
+  --gold:    #f5a623;
+
+  --glow-r: 0 0 32px rgba(232,21,26,.22), 0 0 80px rgba(232,21,26,.06);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Grain texture */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity:.8;
+}
+
+.wrap { position:relative; z-index:1; }
+
+/* ── HEADER ── */
+header {
+  position:sticky; top:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  height:62px; padding:0 48px;
+  background:rgba(10,10,10,.92);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(20px);
+}
+
+.logo {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:1.55rem; letter-spacing:.12em; color:var(--white);
+}
+.logo em { color:var(--red); font-style:normal; }
+
+.hdr-stats { display:flex; gap:6px; }
+.hstat {
+  display:flex; align-items:center; gap:6px;
+  padding:5px 12px;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--border); border-radius:5px;
+  font-size:.7rem; font-weight:600; letter-spacing:.03em;
+  transition:border-color .2s;
+}
+.hstat:hover { border-color:rgba(232,21,26,.35); }
+.hv { font-family:'Space Mono', monospace; font-size:.72rem; }
+.hv-r { color:var(--red); }
+.hv-w { color:var(--white); font-weight:700; }
+.hv-g { color:var(--gold); }
+
+/* ══════════════════════════════════════
+   HERO — DIRECT, IMPACTANT
+══════════════════════════════════════ */
+.hero {
+  max-width:1200px; margin:0 auto;
+  padding:80px 48px 72px;
+  display:grid;
+  grid-template-columns:1fr 340px;
+  gap:64px; align-items:center;
+}
+
+/* Titre principal */
+.hero-title {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:clamp(5rem, 10vw, 9.5rem);
+  line-height:.88; letter-spacing:.03em;
+  text-transform:uppercase;
+  margin-bottom:0;
+}
+.hero-title .line-learn { color:var(--white); display:block; }
+.hero-title .line-english {
+  display:block;
+  color:var(--red);
+  text-shadow:0 0 40px rgba(232,21,26,.3);
+}
+.hero-title .line-play { color:var(--white); display:block; }
+.hero-title .line-better { display:block; color:var(--white); }
+
+/* Séparateur rouge */
+.hero-rule {
+  width:64px; height:3px;
+  background:var(--red);
+  margin:24px 0;
+  box-shadow:var(--glow-r);
+}
+
+/* Tagline directe */
+.hero-tagline {
+  font-size:1.05rem; font-weight:500;
+  color:var(--gray); line-height:1.6;
+  max-width:480px; margin-bottom:32px;
+}
+.hero-tagline strong { color:var(--white); font-weight:600; }
+
+/* Stats rapides sous le tagline */
+.hero-quickstats {
+  display:flex; gap:24px; margin-bottom:36px;
+}
+.qstat {
+  display:flex; flex-direction:column;
+  gap:2px;
+}
+.qstat-num {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:2rem; letter-spacing:.04em; line-height:1;
+  color:var(--red);
+}
+.qstat-label {
+  font-size:.7rem; font-weight:600; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--gray);
+}
+
+/* Séparateur vertical */
+.qstat-sep {
+  width:1px; background:var(--border2);
+  align-self:stretch; margin:4px 0;
+}
+
+/* CTA */
+.hero-cta { display:flex; gap:12px; align-items:center; }
+
+.btn-red {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:14px 28px;
+  background:var(--red); color:var(--white);
+  font-family:'Bebas Neue', sans-serif;
+  font-size:1.05rem; letter-spacing:.1em;
+  border:none; border-radius:4px; cursor:pointer;
+  transition:all .2s; position:relative; overflow:hidden;
+  box-shadow:var(--glow-r);
+}
+.btn-red::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);
+  opacity:0; transition:opacity .2s;
+}
+.btn-red:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(232,21,26,.4); }
+.btn-red:hover::after { opacity:1; }
+
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:14px 22px;
+  background:transparent; color:var(--gray);
+  font-family:'Space Mono', monospace; font-size:.68rem; font-weight:700;
+  letter-spacing:.06em; text-transform:uppercase;
+  border:1px solid var(--border2); border-radius:4px; cursor:pointer;
+  transition:all .2s;
+}
+.btn-ghost:hover { border-color:rgba(255,255,255,.3); color:var(--white); }
+
+/* ── HERO RIGHT — Progression card ── */
+.hero-card {
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:12px; padding:28px;
+  position:relative; overflow:hidden;
+}
+.hero-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:var(--red); box-shadow:var(--glow-r);
+}
+
+.hcard-label {
+  font-family:'Space Mono', monospace; font-size:.58rem; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--red);
+  margin-bottom:18px; opacity:.8;
+}
+
+.hcard-level {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:4rem; line-height:1; letter-spacing:.04em;
+  color:var(--white); margin-bottom:4px;
+}
+.hcard-level-sub {
+  font-size:.72rem; color:var(--gray); font-weight:500;
+  margin-bottom:20px; letter-spacing:.06em; text-transform:uppercase;
+}
+
+.xp-bar-wrap { margin-bottom:22px; }
+.xp-bar-top {
+  display:flex; justify-content:space-between;
+  font-size:.66rem; font-weight:600; margin-bottom:7px;
+  letter-spacing:.04em; text-transform:uppercase;
+}
+.xp-bar-top-lbl { color:var(--gray); }
+.xp-bar-top-val { font-family:'Space Mono', monospace; color:var(--red); }
+.xp-track {
+  height:5px; background:rgba(255,255,255,.06);
+  border-radius:3px; overflow:hidden;
+}
+.xp-fill {
+  height:100%; border-radius:3px; width:35%;
+  background:linear-gradient(90deg, var(--red-dim), var(--red));
+  transition:width 1.4s cubic-bezier(.4,0,.2,1);
+}
+
+.hcard-stats { display:grid; gap:10px; }
+.hcs-row { display:flex; align-items:center; gap:10px; }
+.hcs-ico { width:18px; font-size:.8rem; text-align:center; }
+.hcs-body { flex:1; }
+.hcs-label { font-size:.63rem; color:var(--gray); font-weight:500; margin-bottom:3px; }
+.hcs-bar { height:2px; background:rgba(255,255,255,.05); border-radius:1px; overflow:hidden; }
+.hcs-fill { height:100%; border-radius:1px; }
+.hcs-fill.r { background:var(--red); }
+.hcs-fill.w { background:rgba(255,255,255,.5); }
+.hcs-fill.g { background:var(--gold); }
+.hcs-num { font-family:'Space Mono', monospace; font-size:.62rem; color:var(--gray); white-space:nowrap; }
+
+/* ══ STREAK ══ */
+.streak-wrap { max-width:1200px; margin:0 auto; padding:0 48px 44px; }
+.streak-bar {
+  display:flex; align-items:center; gap:18px;
+  padding:16px 24px;
+  background:rgba(232,21,26,.05);
+  border:1px solid rgba(232,21,26,.2);
+  border-radius:8px; position:relative; overflow:hidden;
+}
+.streak-bar::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background:var(--red); box-shadow:var(--glow-r);
+}
+.s-fire { font-size:1.8rem; flex-shrink:0; filter:drop-shadow(0 0 10px rgba(232,21,26,.5)); }
+.s-copy { flex:1; }
+.s-title { font-weight:700; font-size:.88rem; color:var(--white); margin-bottom:2px; }
+.s-title em { color:var(--red); font-style:normal; }
+.s-sub { font-size:.7rem; color:var(--gray); }
+.s-dots { display:flex; gap:5px; }
+.s-dot {
+  width:28px; height:28px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:.58rem; font-family:'Space Mono', monospace;
+  border:1.5px solid var(--gray2); color:var(--gray2);
+}
+.s-dot.done { border-color:rgba(232,21,26,.4); background:rgba(232,21,26,.08); color:var(--red); }
+.s-dot.today { border-color:var(--red); background:rgba(232,21,26,.12); color:var(--red); animation:blink 1.2s ease infinite; }
+
+/* ══ SECTION ══ */
+.section { max-width:1200px; margin:0 auto; padding:0 48px 52px; }
+
+.sect-head {
+  display:flex; align-items:center; gap:16px;
+  margin-bottom:20px; padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.sect-head h2 {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:1.6rem; letter-spacing:.08em; color:var(--white);
+}
+.sect-tag {
+  font-family:'Space Mono', monospace; font-size:.56rem; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase;
+  padding:3px 9px; border-radius:3px;
+}
+.tag-r { background:rgba(232,21,26,.1); color:var(--red); border:1px solid rgba(232,21,26,.2); }
+.tag-w { background:rgba(255,255,255,.05); color:var(--gray); border:1px solid var(--border2); }
+.sect-line { flex:1; height:1px; background:linear-gradient(90deg, var(--border2), transparent); }
+
+/* ══ MODULE CARDS ══ */
+.modules-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(270px,1fr)); gap:12px; }
+
+.mod-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:10px; padding:22px; cursor:pointer;
+  position:relative; overflow:hidden;
+  transition:transform .2s, border-color .2s, box-shadow .2s;
+}
+/* Accent line on hover */
+.mod-card::before {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+  background:var(--red); transform:scaleX(0); transform-origin:left;
+  transition:transform .25s ease;
+}
+.mod-card:hover::before { transform:scaleX(1); }
+.mod-card:hover {
+  transform:translateY(-4px);
+  border-color:rgba(232,21,26,.3);
+  box-shadow:0 16px 40px rgba(0,0,0,.5), var(--glow-r);
+}
+
+.mod-card.gold-card:hover { border-color:rgba(245,166,35,.3); box-shadow:0 16px 40px rgba(0,0,0,.5); }
+.mod-card.gold-card::before { background:var(--gold); }
+
+.mod-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; }
+.mod-ico { width:42px; height:42px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; }
+.mod-ico.r { background:rgba(232,21,26,.1); }
+.mod-ico.w { background:rgba(255,255,255,.06); }
+
+.mod-badge {
+  font-family:'Space Mono', monospace; font-size:.55rem; font-weight:700;
+  letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:3px;
+}
+.mb-r { background:rgba(232,21,26,.08); color:var(--red); border:1px solid rgba(232,21,26,.15); }
+.mb-w { background:rgba(255,255,255,.04); color:var(--gray); border:1px solid var(--border); }
+
+.mod-card h3 { font-family:'Bebas Neue', sans-serif; font-size:1.3rem; letter-spacing:.05em; margin-bottom:6px; color:var(--white); }
+.mod-card p  { font-size:.74rem; color:var(--gray); line-height:1.6; margin-bottom:16px; font-weight:400; }
+
+.mod-prog-row { display:flex; align-items:center; gap:9px; }
+.mod-prog-bar { flex:1; height:2px; background:rgba(255,255,255,.06); border-radius:1px; overflow:hidden; }
+.mod-prog-fill { height:100%; border-radius:1px; }
+.fill-r { background:var(--red); }
+.fill-g { background:var(--gold); }
+.mod-pct { font-family:'Space Mono', monospace; font-size:.6rem; color:var(--gray); }
+.mod-wc { font-family:'Space Mono', monospace; font-size:.56rem; color:var(--gray2); margin-top:8px; letter-spacing:.04em; }
+
+/* ══ CHALLENGE ══ */
+.challenge-card {
+  display:grid; grid-template-columns:1fr auto;
+  gap:24px; align-items:center;
+  padding:26px 28px;
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:10px; position:relative; overflow:hidden;
+}
+.challenge-card::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background:var(--red); box-shadow:var(--glow-r);
+}
+.ch-label {
+  font-family:'Space Mono', monospace; font-size:.56rem; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--red); margin-bottom:6px; opacity:.8;
+}
+.ch-title {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:1.4rem; letter-spacing:.06em; color:var(--white); margin-bottom:7px;
+}
+.ch-desc { font-size:.78rem; color:var(--gray); line-height:1.65; }
+.ch-desc strong { color:var(--white); }
+.ch-timer { display:flex; flex-direction:column; align-items:center; gap:5px; }
+.ch-ring { position:relative; width:72px; height:72px; }
+.ch-ring svg { transform:rotate(-90deg); }
+.ch-num {
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-family:'Bebas Neue', sans-serif; font-size:1.6rem; color:var(--red); letter-spacing:.04em;
+}
+.ch-time-lbl { font-family:'Space Mono', monospace; font-size:.54rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gray2); }
+
+/* ══ ROADMAP ══ */
+.roadmap-wrap {
+  display:grid; grid-template-columns:repeat(5,1fr);
+  position:relative; margin-bottom:16px;
+}
+.roadmap-wrap::before {
+  content:''; position:absolute; top:25px;
+  left:calc(10%); right:calc(10%);
+  height:1px; background:var(--border2); z-index:0;
+}
+.road-step { display:flex; flex-direction:column; align-items:center; position:relative; z-index:1; }
+.road-dot {
+  width:50px; height:50px; border-radius:50%; margin-bottom:10px;
+  display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+  border:1.5px solid var(--gray2); background:var(--bg); transition:all .3s;
+}
+.road-step.done .road-dot { border-color:rgba(232,21,26,.5); background:rgba(232,21,26,.08); }
+.road-step.current .road-dot { border-color:var(--red); background:rgba(232,21,26,.1); box-shadow:var(--glow-r); animation:pulse-dot 2.2s ease infinite; }
+.road-label { font-family:'Space Mono', monospace; font-size:.58rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; text-align:center; color:var(--gray2); }
+.road-sub { font-size:.57rem; color:var(--gray2); margin-top:3px; text-align:center; }
+.road-step.done .road-label { color:rgba(232,21,26,.7); }
+.road-step.current .road-label { color:var(--red); }
+
+/* ══ OVERLAY ══ */
+.overlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(5,5,5,.95); backdrop-filter:blur(16px);
+  z-index:200; overflow-y:auto; padding:24px 14px;
+}
+.overlay.active { display:flex; align-items:flex-start; justify-content:center; }
+
+.lesson-panel {
+  background:var(--card); border:1px solid var(--border2);
+  border-radius:16px; width:100%; max-width:820px; overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,.7); position:relative;
+}
+.lesson-panel::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:var(--red); box-shadow:var(--glow-r);
+}
+
+.lesson-hdr { display:flex; justify-content:space-between; align-items:center; padding:22px 26px 0; }
+.lesson-hdr h2 { font-family:'Bebas Neue', sans-serif; font-size:1.5rem; letter-spacing:.08em; text-transform:uppercase; }
+.close-btn {
+  width:34px; height:34px; border-radius:6px;
+  background:rgba(255,255,255,.04); border:1px solid var(--border2);
+  color:var(--gray); cursor:pointer; font-size:.95rem;
+  display:flex; align-items:center; justify-content:center; transition:all .15s;
+}
+.close-btn:hover { background:rgba(232,21,26,.1); border-color:rgba(232,21,26,.35); color:var(--red); }
+
+.lesson-tabs { display:flex; padding:14px 26px 0; gap:2px; border-bottom:1px solid var(--border); margin-top:14px; }
+.tab-btn {
+  padding:9px 14px; border:none; background:none; cursor:pointer;
+  font-family:'Space Mono', monospace; font-size:.62rem; font-weight:700;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--gray);
+  border-bottom:2px solid transparent; margin-bottom:-1px;
+  border-radius:5px 5px 0 0; transition:all .15s;
+}
+.tab-btn:hover { color:var(--white); }
+.tab-btn.active { color:var(--red); border-bottom-color:var(--red); }
+
+.tab-content { display:none; padding:22px 26px 26px; }
+.tab-content.active { display:block; }
+
+/* VOCAB TIP */
+.vocab-tip {
+  display:flex; gap:10px; align-items:flex-start;
+  padding:10px 14px; border-radius:6px;
+  background:rgba(232,21,26,.04); border:1px solid rgba(232,21,26,.1);
+  font-size:.73rem; color:var(--gray); line-height:1.55; margin-bottom:16px;
+}
+.vocab-tip strong { color:var(--red); font-weight:600; }
+.vocab-tip.gold-tip { background:rgba(245,166,35,.04); border-color:rgba(245,166,35,.12); }
+.vocab-tip.gold-tip strong { color:var(--gold); }
+.tip-icon { font-size:.9rem; flex-shrink:0; margin-top:1px; }
+
+/* VOCAB SECTION TITLE */
+.vocab-section-title {
+  display:flex; align-items:center; gap:9px;
+  font-family:'Space Mono', monospace; font-size:.58rem; font-weight:700;
+  letter-spacing:.13em; text-transform:uppercase; color:var(--red);
+  margin:20px 0 10px;
+}
+.vocab-section-title:first-child { margin-top:0; }
+.vocab-section-title::after { content:''; flex:1; height:1px; background:rgba(232,21,26,.1); }
+.vocab-section-title.gold-title { color:var(--gold); }
+.vocab-section-title.gold-title::after { background:rgba(245,166,35,.1); }
+
+/* VOCAB GRID */
+.vocab-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(205px,1fr)); gap:8px; margin-bottom:2px; }
+
+.vcard {
+  background:var(--card2); border:1px solid var(--border);
+  border-radius:7px; padding:12px 14px; cursor:pointer;
+  position:relative; transition:all .15s;
+}
+.vcard::before {
+  content:''; position:absolute; left:0; top:0; bottom:0;
+  width:2px; background:var(--red); opacity:0;
+  border-radius:2px 0 0 2px; transition:opacity .15s;
+}
+.vcard:hover { border-color:rgba(232,21,26,.25); background:rgba(232,21,26,.04); }
+.vcard:hover::before { opacity:1; }
+.vcard:active { transform:scale(.98); }
+
+.vcard.gold-vcard::before { background:var(--gold); }
+.vcard.gold-vcard:hover { border-color:rgba(245,166,35,.25); background:rgba(245,166,35,.03); }
+
+.vcard-en { font-size:.9rem; font-weight:700; color:var(--red); margin-bottom:4px; letter-spacing:-.01em; }
+.vcard.gold-vcard .vcard-en { color:var(--gold); }
+.vcard-fr { font-size:.71rem; color:var(--gray); line-height:1.4; }
+.vcard-ph { font-family:'Space Mono', monospace; font-size:.55rem; color:var(--gray2); margin-top:3px; font-style:italic; }
+.vcard-play { position:absolute; top:9px; right:10px; font-size:.68rem; opacity:.15; transition:opacity .15s; }
+.vcard:hover .vcard-play { opacity:.85; }
+
+/* DIALOGUE */
+.dlg-scene {
+  padding:10px 14px; border-radius:6px;
+  background:rgba(232,21,26,.03); border:1px solid rgba(232,21,26,.08);
+  font-size:.72rem; color:var(--gray); font-style:italic;
+  margin-bottom:18px; line-height:1.5;
+}
+.dlg-scene strong { color:var(--white); font-style:normal; }
+
+.dlg-line { display:flex; gap:10px; margin-bottom:13px; align-items:flex-start; }
+.dlg-av { width:32px; height:32px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:.9rem; }
+.av-coach  { background:rgba(232,21,26,.1);  border:1.5px solid rgba(232,21,26,.3); }
+.av-player { background:rgba(255,255,255,.05); border:1.5px solid rgba(255,255,255,.15); }
+.av-other  { background:rgba(255,255,255,.03); border:1.5px solid var(--border); }
+
+.dlg-bubble {
+  background:var(--card2); border:1px solid var(--border);
+  border-radius:3px 10px 10px 10px; padding:10px 14px; flex:1;
+}
+.dlg-line.right { flex-direction:row-reverse; }
+.dlg-line.right .dlg-bubble {
+  border-radius:10px 3px 10px 10px;
+  background:rgba(232,21,26,.05); border-color:rgba(232,21,26,.12);
+}
+.dlg-spk { font-family:'Space Mono', monospace; font-size:.55rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--red); margin-bottom:5px; }
+.dlg-line.right .dlg-spk { color:rgba(255,255,255,.5); }
+.dlg-en { font-size:.87rem; font-weight:500; margin-bottom:4px; line-height:1.5; }
+.dlg-fr { font-size:.71rem; color:var(--gray); font-style:italic; line-height:1.4; }
+
+/* FLASHCARD */
+.fc-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:13px; }
+.fc-header p { font-size:.74rem; color:var(--gray); }
+.fc-progress-text { font-family:'Space Mono', monospace; font-size:.73rem; color:var(--red); }
+
+.fc-wrap { perspective:1400px; height:180px; margin-bottom:15px; }
+.fc { width:100%; height:100%; position:relative; transform-style:preserve-3d; cursor:pointer; transition:transform .5s cubic-bezier(.4,0,.2,1); }
+.fc.flipped { transform:rotateY(180deg); }
+
+.fc-face { position:absolute; inset:0; backface-visibility:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:10px; border:1px solid var(--border2); padding:22px; }
+.fc-front { background:var(--card2); }
+.fc-back { transform:rotateY(180deg); background:rgba(232,21,26,.04); border-color:rgba(232,21,26,.2); }
+
+.fc-word { font-family:'Bebas Neue', sans-serif; font-size:3rem; text-align:center; color:var(--red); letter-spacing:.04em; }
+.fc-word-fr { color:var(--white) !important; }
+.fc-hint { font-size:.62rem; color:var(--gray2); margin-top:6px; font-family:'Space Mono', monospace; }
+.fc-example { font-size:.73rem; color:var(--gray); margin-top:9px; text-align:center; line-height:1.55; font-style:italic; }
+
+.fc-nav { display:flex; gap:9px; }
+.fc-btn { flex:1; padding:10px; border-radius:6px; border:1px solid var(--border2); cursor:pointer; font-family:'Space Mono', monospace; font-size:.64rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; transition:all .15s; }
+.fc-btn-skip { background:rgba(232,21,26,.05); color:#ff7070; border-color:rgba(232,21,26,.2); }
+.fc-btn-skip:hover { background:rgba(232,21,26,.12); }
+.fc-btn-ok { background:rgba(34,197,94,.05); color:var(--green); border-color:rgba(34,197,94,.2); }
+.fc-btn-ok:hover { background:rgba(34,197,94,.12); }
+
+/* QUIZ */
+.quiz-q { padding:13px 16px; border-radius:0 7px 7px 0; background:rgba(232,21,26,.04); border-left:3px solid var(--red); font-size:.9rem; font-weight:500; line-height:1.55; margin-bottom:14px; }
+.quiz-opts { display:grid; gap:7px; margin-bottom:12px; }
+.quiz-opt { width:100%; padding:12px 15px; text-align:left; background:var(--card2); border:1px solid var(--border); border-radius:7px; color:var(--white); font-family:'DM Sans', sans-serif; font-size:.84rem; font-weight:500; cursor:pointer; transition:all .15s; }
+.quiz-opt:hover { border-color:rgba(232,21,26,.3); background:rgba(232,21,26,.04); }
+.quiz-opt.correct { border-color:rgba(34,197,94,.5); background:rgba(34,197,94,.07); color:var(--green); }
+.quiz-opt.wrong { border-color:rgba(232,21,26,.5); background:rgba(232,21,26,.07); color:#ff8080; }
+.quiz-opt:disabled { cursor:default; }
+.quiz-fb { padding:10px 14px; border-radius:6px; font-size:.78rem; line-height:1.5; display:none; }
+.quiz-fb.show { display:block; }
+.quiz-fb.ok { background:rgba(34,197,94,.05); border:1px solid rgba(34,197,94,.2); color:var(--green); }
+.quiz-fb.fail { background:rgba(232,21,26,.05); border:1px solid rgba(232,21,26,.2); color:#ff9090; }
+
+/* ANIMATIONS */
+@keyframes blink    { 0%,100%{opacity:1} 50%{opacity:.2} }
+@keyframes pulse-dot { 0%,100%{box-shadow:var(--glow-r)} 50%{box-shadow:0 0 32px rgba(232,21,26,.4)} }
+@keyframes fadeUp   { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+.hero        { animation:fadeUp .6s ease both; }
+.streak-wrap { animation:fadeUp .5s ease .15s both; }
+.mod-card:nth-child(1){animation:fadeUp .38s .06s both}
+.mod-card:nth-child(2){animation:fadeUp .38s .12s both}
+.mod-card:nth-child(3){animation:fadeUp .38s .18s both}
+.mod-card:nth-child(4){animation:fadeUp .38s .24s both}
+.mod-card:nth-child(5){animation:fadeUp .38s .30s both}
+.mod-card:nth-child(6){animation:fadeUp .38s .36s both}
+.mod-card:nth-child(7){animation:fadeUp .38s .42s both}
+
+/* FOOTER */
+footer {
+  max-width:1200px; margin:0 auto; padding:22px 48px;
+  border-top:1px solid var(--border);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:'Space Mono', monospace; font-size:.58rem; color:var(--gray2); letter-spacing:.06em;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  header{padding:0 18px;}
+  .hdr-stats .hstat:nth-child(3){display:none;}
+  .hero{grid-template-columns:1fr;padding:48px 20px 40px;gap:40px;}
+  .hero-card{order:-1;}
+  .section,.streak-wrap{padding-left:20px;padding-right:20px;}
+  .vocab-grid{grid-template-columns:1fr 1fr;}
+  .roadmap-wrap{overflow-x:auto;}
+  .challenge-card{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:6px;text-align:center;}
+}
+@media(max-width:480px){
+  .vocab-grid{grid-template-columns:1fr;}
+  .modules-grid{grid-template-columns:1fr;}
+  .hero-quickstats{flex-wrap:wrap;gap:16px;}
+  .hero-title{font-size:clamp(4rem,18vw,6rem);}
+  .lesson-hdr{padding:16px 16px 0;}
+  .lesson-tabs{padding:10px 16px 0;}
+  .tab-content{padding:16px 16px 20px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Ice<em>Speak</em></div>
+  <div class="hdr-stats">
+    <div class="hstat">🔥 <span class="hv hv-g">7</span> <span style="color:var(--gray);font-size:.64rem">jours</span></div>
+    <div class="hstat">⚡ <span class="hv hv-w">1 240</span> <span style="color:var(--gray);font-size:.64rem">XP</span></div>
+    <div class="hstat">🏒 <span class="hv hv-r">A2</span></div>
+  </div>
+</header>
+
+<!-- ════════════════════════════════
+     HERO — DIRECT & IMPACTANT
+════════════════════════════════ -->
+<div class="hero">
+  <div>
+    <h1 class="hero-title">
+      <span class="line-learn">Learn</span>
+      <span class="line-english">English.</span>
+      <span class="line-play">Play</span>
+      <span class="line-better">Better.</span>
+    </h1>
+
+    <div class="hero-rule"></div>
+
+    <p class="hero-tagline">
+      Tu es joueur de hockey et tu veux <strong>communiquer en anglais sur la glace</strong>,
+      au vestiaire et en tournoi.<br>
+      7 modules. 400+ expressions. Spécifiquement pour le hockey.
+    </p>
+
+    <div class="hero-quickstats">
+      <div class="qstat">
+        <span class="qstat-num">7</span>
+        <span class="qstat-label">Modules</span>
+      </div>
+      <div class="qstat-sep"></div>
+      <div class="qstat">
+        <span class="qstat-num">400+</span>
+        <span class="qstat-label">Expressions</span>
+      </div>
+      <div class="qstat-sep"></div>
+      <div class="qstat">
+        <span class="qstat-num">15'</span>
+        <span class="qstat-label">Par jour</span>
+      </div>
+      <div class="qstat-sep"></div>
+      <div class="qstat">
+        <span class="qstat-num">NHL</span>
+        <span class="qstat-label">Vocabulary</span>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <button class="btn-red" onclick="openLesson('hockey1')">▶ &nbsp;Commencer la leçon</button>
+      <button class="btn-ghost">↓ &nbsp;Voir les modules</button>
+    </div>
+  </div>
+
+  <!-- Carte progression -->
+  <div class="hero-card">
+    <div class="hcard-label">// Ta progression</div>
+    <div class="hcard-level">A2</div>
+    <div class="hcard-level-sub">Elementary — en cours</div>
+
+    <div class="xp-bar-wrap">
+      <div class="xp-bar-top">
+        <span class="xp-bar-top-lbl">XP niveau A2</span>
+        <span class="xp-bar-top-val">1 240 / 3 500</span>
+      </div>
+      <div class="xp-track"><div class="xp-fill"></div></div>
+    </div>
+
+    <div class="hcard-stats">
+      <div class="hcs-row">
+        <span class="hcs-ico">📚</span>
+        <div class="hcs-body">
+          <div class="hcs-label">Mots appris</div>
+          <div class="hcs-bar"><div class="hcs-fill r" style="width:35%"></div></div>
+        </div>
+        <span class="hcs-num">247 / 700</span>
+      </div>
+      <div class="hcs-row">
+        <span class="hcs-ico">🎯</span>
+        <div class="hcs-body">
+          <div class="hcs-label">Quiz réussis</div>
+          <div class="hcs-bar"><div class="hcs-fill w" style="width:60%"></div></div>
+        </div>
+        <span class="hcs-num">48 / 80</span>
+      </div>
+      <div class="hcs-row">
+        <span class="hcs-ico">🏆</span>
+        <div class="hcs-body">
+          <div class="hcs-label">Modules complétés</div>
+          <div class="hcs-bar"><div class="hcs-fill g" style="width:28%"></div></div>
+        </div>
+        <span class="hcs-num">2 / 7</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STREAK -->
+<div class="streak-wrap">
+  <div class="streak-bar">
+    <div class="s-fire">🔥</div>
+    <div class="s-copy">
+      <div class="s-title"><em>7 jours de streak</em> — Continue ce soir !</div>
+      <div class="s-sub">15 minutes suffisent pour maintenir ta série</div>
+    </div>
+    <div class="s-dots">
+      <div class="s-dot done">✓</div><div class="s-dot done">✓</div>
+      <div class="s-dot done">✓</div><div class="s-dot done">✓</div>
+      <div class="s-dot done">✓</div><div class="s-dot done">✓</div>
+      <div class="s-dot today">●</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOCKEY MODULES -->
+<div class="section">
+  <div class="sect-head">
+    <h2>🏒 Hockey sur glace</h2>
+    <span class="sect-tag tag-r">4 modules · NHL vocabulary</span>
+    <div class="sect-line"></div>
+  </div>
+  <div class="modules-grid">
+
+    <div class="mod-card" onclick="openLesson('hockey1')">
+      <div class="mod-top">
+        <div class="mod-ico r">🎯</div>
+        <span class="mod-badge mb-r">Sur la glace</span>
+      </div>
+      <h3>On-Ice Communication</h3>
+      <p>Alertes, appels de passe, instructions tactiques. Ce que tu cries en match.</p>
+      <div class="mod-prog-row">
+        <div class="mod-prog-bar"><div class="mod-prog-fill fill-r" style="width:65%"></div></div>
+        <span class="mod-pct">65%</span>
+      </div>
+      <div class="mod-wc">📚 65 mots &amp; expressions</div>
+    </div>
+
+    <div class="mod-card" onclick="openLesson('positions')">
+      <div class="mod-top">
+        <div class="mod-ico r">📋</div>
+        <span class="mod-badge mb-r">Positions</span>
+      </div>
+      <h3>Positions &amp; Rôles</h3>
+      <p>Attaquant, défenseur, gardien + toute la géographie de la patinoire.</p>
+      <div class="mod-prog-row">
+        <div class="mod-prog-bar"><div class="mod-prog-fill fill-r" style="width:40%"></div></div>
+        <span class="mod-pct">40%</span>
+      </div>
+      <div class="mod-wc">📚 62 mots &amp; expressions</div>
+    </div>
+
+    <div class="mod-card" onclick="openLesson('locker')">
+      <div class="mod-top">
+        <div class="mod-ico r">🏠</div>
+        <span class="mod-badge mb-r">Vestiaire</span>
+      </div>
+      <h3>Locker Room Talk</h3>
+      <p>Encouragements, débriefings et conversations d'équipe.</p>
+      <div class="mod-prog-row">
+        <div class="mod-prog-bar"><div class="mod-prog-fill fill-r" style="width:20%"></div></div>
+        <span class="mod-pct">20%</span>
+      </div>
+      <div class="mod-wc">📚 58 mots &amp; expressions</div>
+    </div>
+
+    <div class="mod-card" onclick="openLesson('gamesit')">
+      <div class="mod-top">
+        <div class="mod-ico r">⚡</div>
+        <span class="mod-badge mb-r">Situations</span>
+      </div>
+      <h3>Game Situations</h3>
+      <p>Power play, penalty kill, overtime — les moments décisifs.</p>
+      <div class="mod-prog-row">
+        <div class="mod-prog-bar"><div class="mod-prog-fill fill-r" style="width:0%"></div></div>
+        <span class="mod-pct">0%</span>
+      </div>
+      <div class="mod-wc">📚 55 mots &amp; expressions</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- VIE QUOTIDIENNE -->
+<div class="section" style="padding-top:0">
+  <div class="sect-head">
+    <h2>🌍 Vie quotidienne</h2>
+    <span class="sect-tag tag-w">3 modules · En tournoi</span>
+    <div class="sect-line"></div>
+  </div>
+  <div class="modules-grid">
+
+    <div class="mod-card gold-card" onclick="openLesson('restaurant')">
+      <div class="mod-top">
+        <div class="mod-ico w">🍽️</div>
+        <span class="mod-badge mb-w">Restaurant</span>
+      </div>
+      <h3>At the Restaurant</h3>
+      <p>Commander, cuissons, allergies, payer — sans stress.</p>
+      <div class="mod-prog-row">
+        <div class="mod-prog-bar"><div class="mod-prog-fill fill-g" style="width:80%"></div></div>
+        <span class="mod-pct">80%</span>
+      </div>
+      <div class="mod-wc">📚 62 mots &amp; expressions</div>
+    </div>
+
+    <div class="mod-card gold-card" onclick="openLesson('phone')">
+      <div class="mod-top">
+        <div class="mod-ico w">📞</div>
+        <span class="mod-badge mb-w">Téléphone</span>
+      </div>
+      <h3>Phone Calls</h3>
+      <p>Réserver un hôtel, une patinoire, gérer les imprévus.</p>
+      <div class="mod-prog-row">
+        <div class="mod-prog-bar"><div class="mod-prog-fill fill-g" style="width:50%"></div></div>
+        <span class="mod-pct">50%</span>
+      </div>
+      <div class="mod-wc">📚 56 mots &amp; expressions</div>
+    </div>
+
+    <div class="mod-card gold-card" onclick="openLesson('travel')">
+      <div class="mod-top">
+        <div class="mod-ico w">✈️</div>
+        <span class="mod-badge mb-w">Voyage</span>
+      </div>
+      <h3>Travel &amp; Airport</h3>
+      <p>Aéroport, douane, hôtel — autonome pour chaque tournoi.</p>
+      <div class="mod-prog-row">
+        <div class="mod-prog-bar"><div class="mod-prog-fill fill-g" style="width:0%"></div></div>
+        <span class="mod-pct">0%</span>
+      </div>
+      <div class="mod-wc">📚 58 mots &amp; expressions</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DAILY CHALLENGE -->
+<div class="section" style="padding-top:0">
+  <div class="sect-head"><h2>⚡ Défi du jour</h2><div class="sect-line"></div></div>
+  <div class="challenge-card">
+    <div>
+      <div class="ch-label">// défi quotidien</div>
+      <div class="ch-title">🎙️ Coach Briefing Simulation</div>
+      <p class="ch-desc">Écoute les instructions avant le 3e tiers. <strong>10 phrases à comprendre, 10 à répéter.</strong><br>
+      Vocabulaire : <em>neutral zone trap · forecheck · backcheck · box formation · screen the goalie · dump and chase</em></p>
+    </div>
+    <div class="ch-timer">
+      <div class="ch-ring">
+        <svg width="72" height="72" viewBox="0 0 72 72">
+          <circle fill="none" stroke="rgba(232,21,26,.1)" stroke-width="5" cx="36" cy="36" r="31"/>
+          <circle fill="none" stroke="var(--red)" stroke-width="5" cx="36" cy="36" r="31"
+            stroke-dasharray="195" stroke-dashoffset="49" stroke-linecap="round"/>
+        </svg>
+        <div class="ch-num">5'</div>
+      </div>
+      <div class="ch-time-lbl">Durée</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<div class="section" style="padding-top:0">
+  <div class="sect-head"><h2>🗺️ Ta progression</h2><div class="sect-line"></div></div>
+  <div class="roadmap-wrap">
+    <div class="road-step done">
+      <div class="road-dot">✓</div>
+      <div class="road-label">Débutant</div>
+      <div class="road-sub">A1 terminé</div>
+    </div>
+    <div class="road-step current">
+      <div class="road-dot">●</div>
+      <div class="road-label">Élémentaire</div>
+      <div class="road-sub">A2 en cours</div>
+    </div>
+    <div class="road-step">
+      <div class="road-dot">🏒</div>
+      <div class="road-label">Intermédiaire</div>
+      <div class="road-sub">B1 — 3 500 XP</div>
+    </div>
+    <div class="road-step">
+      <div class="road-dot">🏆</div>
+      <div class="road-label">Avancé</div>
+      <div class="road-sub">B2 — 8 000 XP</div>
+    </div>
+    <div class="road-step">
+      <div class="road-dot">★</div>
+      <div class="road-label">Expert</div>
+      <div class="road-sub">C1 — Full English</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>IceSpeak — Learn English. Play Better.</span>
+  <span>NHL vocabulary · Spaced repetition · 7 modules</span>
+</footer>
+</div><!-- wrap -->
+
+
+<!-- ════════════════════════════════════════════════════
+     OVERLAYS — 7 modules complets
+════════════════════════════════════════════════════ -->
+
+<!-- ── HOCKEY 1 : On-Ice Communication ── -->
+<div class="overlay" id="overlay-hockey1">
+ <div class="lesson-panel">
+  <div class="lesson-hdr">
+   <h2>🏒 On-Ice Communication</h2>
+   <button class="close-btn" onclick="closeLesson()">✕</button>
+  </div>
+  <div class="lesson-tabs">
+   <button class="tab-btn active" onclick="st(this,'v','hockey1')">📚 Vocab</button>
+   <button class="tab-btn" onclick="st(this,'d','hockey1')">💬 Dialogue</button>
+   <button class="tab-btn" onclick="st(this,'f','hockey1')">🃏 Flashcards</button>
+   <button class="tab-btn" onclick="st(this,'q','hockey1')">✅ Quiz</button>
+  </div>
+  <div class="tab-content active" id="tv-hockey1">
+
+   <div class="vocab-tip">💡 <strong>Astuce :</strong> Clique sur chaque carte pour entendre la prononciation. Ces expressions sont utilisées dans la NHL — tes coéquipiers anglophones les connaissent toutes.</div>
+
+   <div class="vocab-section-title">⚡ Alertes instantanées — sur la glace</div>
+   <div class="vocab-grid">
+    <div class="vcard" onclick="speak('Man on!')"><div class="vcard-play">🔊</div><div class="vcard-en">Man on!</div><div class="vcard-fr">Adversaire derrière toi !</div><div class="vcard-ph">/mæn ɒn/</div></div>
+    <div class="vcard" onclick="speak('Time!')"><div class="vcard-play">🔊</div><div class="vcard-en">Time!</div><div class="vcard-fr">T'as le temps, personne sur toi</div><div class="vcard-ph">/taɪm/</div></div>
+    <div class="vcard" onclick="speak('Heads up!')"><div class="vcard-play">🔊</div><div class="vcard-en">Heads up!</div><div class="vcard-fr">Attention / Lève la tête !</div><div class="vcard-ph">/hɛdz ʌp/</div></div>
+    <div class="vcard" onclick="speak('Behind you!')"><div class="vcard-play">🔊</div><div class="vcard-en">Behind you!</div><div class="vcard-fr">Derrière toi !</div><div class="vcard-ph">/bɪˈhaɪnd juː/</div></div>
+    <div class="vcard" onclick="speak('Watch out!')"><div class="vcard-play">🔊</div><div class="vcard-en">Watch out!</div><div class="vcard-fr">Fais attention !</div><div class="vcard-ph">/wɒtʃ aʊt/</div></div>
+    <div class="vcard" onclick="speak('Wheel!')"><div class="vcard-play">🔊</div><div class="vcard-en">Wheel!</div><div class="vcard-fr">Pivote / Fonce !</div><div class="vcard-ph">/wiːl/</div></div>
+    <div class="vcard" onclick="speak('Turn!')"><div class="vcard-play">🔊</div><div class="vcard-en">Turn!</div><div class="vcard-fr">Tourne-toi !</div><div class="vcard-ph">/tɜːrn/</div></div>
+    <div class="vcard" onclick="speak('Left!')"><div class="vcard-play">🔊</div><div class="vcard-en">Left! / Right!</div><div class="vcard-fr">À gauche ! / À droite !</div><div class="vcard-ph">/lɛft/ /raɪt/</div></div>
+   </div>
+
+   <div class="vocab-section-title">🎯 Appels de passe &amp; d'action</div>
+   <div class="vocab-grid">
+    <div class="vcard" onclick="speak('I am open!')"><div class="vcard-play">🔊</div><div class="vcard-en">I'm open!</div><div class="vcard-fr">Je suis libre !</div><div class="vcard-ph">/aɪm ˈoʊpən/</div></div>
+    <div class="vcard" onclick="speak('Shoot!')"><div class="vcard-play">🔊</div><div class="vcard-en">Shoot!</div><div class="vcard-fr">Tire !</div><div class="vcard-ph">/ʃuːt/</div></div>
+    <div class="vcard" onclick="speak('Pass it back!')"><div class="vcard-play">🔊</div><div class="vcard-en">Pass it back!</div><div class="vcard-fr">Renvoie la rondelle !</div><div class="vcard-ph">/pɑːs ɪt bæk/</div></div>
+    <div class="vcard" onclick="speak('Drop it!')"><div class="vcard-play">🔊</div><div class="vcard-en">Drop it!</div><div class="vcard-fr">Laisse-la tomber derrière toi !</div><div class="vcard-ph">/drɒp ɪt/</div></div>
+    <div class="vcard" onclick="speak('Hold onto it!')"><div class="vcard-play">🔊</div><div class="vcard-en">Hold onto it!</div><div class="vcard-fr">Garde-la !</div><div class="vcard-ph">/hoʊld ˈɒntə ɪt/</div></div>
+    <div class="vcard" onclick="speak('Over here!')"><div class="vcard-play">🔊</div><div class="vcard-en">Over here!</div><div class="vcard-fr">Ici ! / Par ici !</div><div class="vcard-ph">/ˈoʊvər hɪər/</div></div>
+    <div class="vcard" onclick="speak('Up the middle!')"><div class="vcard-play">🔊</div><div class="vcard-en">Up the middle!</div><div class="vcard-fr">Par le centre !</div><div class="vcard-ph">/ʌp ðə ˈmɪdəl/</div></div>
+    <div class="vcard" onclick="speak('Off the boards!')"><div class="vcard-play">🔊</div><div class="vcard-en">Off the boards!</div><div class="vcard-fr">Sur la bande !</div><div class="vcard-ph">/ɒf ðə bɔːrdz/</div></div>
+    <div class="vcard" onclick="speak('Back door!')"><div class="vcard-play">🔊</div><div class="vcard-en">Back door!</div><div class="vcard-fr">Côté opposé du filet !</div><div class="vcard-ph">/bæk dɔːr/</div></div>
+    <div class="vcard" onclick="speak('Tape to tape!')"><div class="vcard-play">🔊</div><div class="vcard-en">Tape to tape!</div><div class="vcard-fr">Passe parfaite sur la palette !</div><div class="vcard-ph">/teɪp tə teɪp/</div></div>
+   </div>
+
+   <div class="vocab-section-title">🧠 Instructions tactiques du coach</div>
+   <div class="vocab-grid">
+    <div class="vcard" onclick="speak('Clear it!')"><div class="vcard-play">🔊</div><div class="vcard-en">Clear it!</div><div class="vcard-fr">Dégage la rondelle !</div><div class="vcard-ph">/klɪər ɪt/</div></div>
+    <div class="vcard" onclick="speak('Get back!')"><div class="vcard-play">🔊</div><div class="vcard-en">Get back!</div><div class="vcard-fr">Reviens en défense !</div><div class="vcard-ph">/ɡɛt bæk/</div></div>
+    <div class="vcard" onclick="speak('Hold the blue line!')"><div class="vcard-play">🔊</div><div class="vcard-en">Hold the blue line!</div><div class="vcard-fr">Tiens la ligne bleue !</div><div class="vcard-ph">/hoʊld ðə bluː laɪn/</div></div>
+    <div class="vcard" onclick="speak('Screen the goalie!')"><div class="vcard-play">🔊</div><div class="vcard-en">Screen the goalie!</div><div class="vcard-fr">Cache le gardien !</div><div class="vcard-ph">/skriːn ðə ˈɡoʊli/</div></div>
+    <div class="vcard" onclick="speak('Forecheck hard!')"><div class="vcard-play">🔊</div><div class="vcard-en">Forecheck hard!</div><div class="vcard-fr">Avant-pressing agressif !</div><div class="vcard-ph">/ˈfɔːrtʃɛk hɑːrd/</div></div>
+    <div class="vcard" onclick="speak('Back check!')"><div class="vcard-play">🔊</div><div class="vcard-en">Back check!</div><div class="vcard-fr">Reviens défendre vite !</div><div class="vcard-ph">/bæk tʃɛk/</div></div>
+    <div class="vcard" onclick="speak('Crash the net!')"><div class="vcard-play">🔊</div><div class="vcard-en">Crash the net!</div><div class="vcard-fr">Fonce sur le filet !</div><div class="vcard-ph">/kræʃ ðə nɛt/</div></div>
+    <div class="vcard" onclick="speak('Dump and chase!')"><div class="vcard-play">🔊</div><div class="vcard-en">Dump and chase!</div><div class="vcard-fr">Envoie la rondelle et poursuis !</div><div class="vcard-ph">/dʌmp ænd tʃeɪs/</div></div>
+    <div class="vcard" onclick="speak('Neutral zone trap!')"><div class="vcard-play">🔊</div><div class="vcard-en">Neutral zone trap</div><div class="vcard-fr">Trappe en zone neutre</div><div class="vcard-ph">/ˈnjuːtrəl zoʊn træp/</div></div>
+    <div class="vcard" onclick="speak('Pinch!')"><div class="vcard-play">🔊</div><div class="vcard-en">Pinch!</div><div class="vcard-fr">Monte défenseur ! (zone offensive)</div><div class="vcard-ph">/pɪntʃ/</div></div>
+    <div class="vcard" onclick="speak('Stay on your man!')"><div class="vcard-play">🔊</div><div class="vcard-en">Stay on your man!</div><div class="vcard-fr">Colle ton adversaire !</div><div class="vcard-ph">/steɪ ɒn jɔːr mæn/</div></div>
+    <div class="vcard" onclick="speak('Pressure him!')"><div class="vcard-play">🔊</div><div class="vcard-en">Pressure him!</div><div class="vcard-fr">Mets-lui la pression !</div><div class="vcard-ph">/ˈprɛʃər hɪm/</div></div>
+   </div>
+
+   <div class="vocab-section-title">🏒 Terminologie — vocabulaire du jeu</div>
+   <div class="vocab-grid">
+    <div class="vcard" onclick="speak('Power play')"><div class="vcard-play">🔊</div><div class="vcard-en">Power play</div><div class="vcard-fr">Supériorité numérique</div><div class="vcard-ph">/ˈpaʊər pleɪ/</div></div>
+    <div class="vcard" onclick="speak('Penalty kill')"><div class="vcard-play">🔊</div><div class="vcard-en">Penalty kill</div><div class="vcard-fr">Infériorité numérique</div><div class="vcard-ph">/ˈpɛnəlti kɪl/</div></div>
+    <div class="vcard" onclick="speak('Face off')"><div class="vcard-play">🔊</div><div class="vcard-en">Face-off</div><div class="vcard-fr">Mise au jeu</div><div class="vcard-ph">/ˈfeɪs ɒf/</div></div>
+    <div class="vcard" onclick="speak('Icing')"><div class="vcard-play">🔊</div><div class="vcard-en">Icing</div><div class="vcard-fr">Dégagement refusé</div><div class="vcard-ph">/ˈaɪsɪŋ/</div></div>
+    <div class="vcard" onclick="speak('Offside')"><div class="vcard-play">🔊</div><div class="vcard-en">Offside</div><div class="vcard-fr">Hors-jeu</div><div class="vcard-ph">/ˈɒfsaɪd/</div></div>
+    <div class="vcard" onclick="speak('Breakaway')"><div class="vcard-play">🔊</div><div class="vcard-en">Breakaway</div><div class="vcard-fr">Échappée</div><div class="vcard-ph">/ˈbreɪkəweɪ/</div></div>
+    <div class="vcard" onclick="speak('Two on one')"><div class="vcard-play">🔊</div><div class="vcard-en">Two-on-one</div><div class="vcard-fr">2 contre 1</div><div class="vcard-ph">/tuː ɒn wʌn/</div></div>
+    <div class="vcard" onclick="speak('Three on two')"><div class="vcard-play">🔊</div><div class="vcard-en">Three-on-two</div><div class="vcard-fr">3 contre 2</div><div class="vcard-ph">/θriː ɒn tuː/</div></div>
+    <div class="vcard" onclick="speak('Slap shot')"><div class="vcard-play">🔊</div><div class="vcard-en">Slap shot</div><div class="vcard-fr">Tir frappé</div><div class="vcard-ph">/slæp ʃɒt/</div></div>
+    <div class="vcard" onclick="speak('Wrist shot')"><div class="vcard-play">🔊</div><div class="vcard-en">Wrist shot</div><div class="vcard-fr">Tir du poignet</div><div class="vcard-ph">/rɪst ʃɒt/</div></div>
+    <div class="vcard" onclick="speak('Snap shot')"><div class="vcard-play">🔊</div><div class="vcard-en">Snap shot</div><div class="vcard-fr">Tir rapide (entre poignet et frappé)</div><div class="vcard-ph">/snæp ʃɒt/</div></div>
+    <div class="vcard" onclick="speak('Backhand')"><div class="vcard-play">🔊</div><div class="vcard-en">Backhand</div><div class="vcard-fr">Revers</div><div class="vcard-ph">/ˈbækhænd/</div></div>
+    <div class="vcard" onclick="speak('Hat trick')"><div class="vcard-play">🔊</div><div class="vcard-en">Hat trick</div><div class="vcard-fr">3 buts dans le même match</div><div class="vcard-ph">/hæt trɪk/</div></div>
+    <div class="vcard" onclick="speak('Top shelf')"><div class="vcard-play">🔊</div><div class="vcard-en">Top shelf</div><div class="vcard-fr">Sous la barre (haut du filet)</div><div class="vcard-ph">/tɒp ʃɛlf/</div></div>
+    <div class="vcard" onclick="speak('Five hole')"><div class="vcard-play">🔊</div><div class="vcard-en">Five hole</div><div class="vcard-fr">Entre les jambières du gardien</div><div class="vcard-ph">/faɪv hoʊl/</div></div>
+    <div class="vcard" onclick="speak('Rebound')"><div class="vcard-play">🔊</div><div class="vcard-en">Rebound</div><div class="vcard-fr">Rebond</div><div class="vcard-ph">/ˈriːbaʊnd/</div></div>
+    <div class="vcard" onclick="speak('Overtime')"><div class="vcard-play">🔊</div><div class="vcard-en">Overtime</div><div class="vcard-fr">Prolongation</div><div class="vcard-ph">/ˈoʊvərtaɪm/</div></div>
+    <div class="vcard" onclick="speak('Shootout')"><div class="vcard-play">🔊</div><div class="vcard-en">Shootout</div><div class="vcard-fr">Tirs au but</div><div class="vcard-ph">/ˈʃuːtaʊt/</div></div>
+   </div>
+  </div>
+
+  <!-- DIALOGUE -->
+  <div class="tab-content" id="td-hockey1">
+   <div class="dlg-scene">📍 <strong>Scène :</strong> Score 2-2, 3e tiers, 90 secondes restantes. Le coach prend un temps mort.</div>
+   <div class="dlg-line"><div class="dlg-av av-coach">🎽</div><div class="dlg-bubble"><div class="dlg-spk">COACH</div><div class="dlg-en">Listen up! We're on the power play — they took a penalty. Set up the umbrella and move the puck fast.</div><div class="dlg-fr">Écoutez ! Supériorité numérique — ils ont pris une pénalité. Formation parapluie et faites circuler vite.</div></div></div>
+   <div class="dlg-line right"><div class="dlg-av av-player">🏒</div><div class="dlg-bubble"><div class="dlg-spk">TOI</div><div class="dlg-en">Do you want a one-timer from the point?</div><div class="dlg-fr">Tu veux un tir direct depuis la ligne bleue ?</div></div></div>
+   <div class="dlg-line"><div class="dlg-av av-coach">🎽</div><div class="dlg-bubble"><div class="dlg-spk">COACH</div><div class="dlg-en">Yes! Get to the net and screen the goalie. If you're open, call for it — I'm open, over here!</div><div class="dlg-fr">Oui ! Va au filet et cache le gardien. Si t'es libre, appelle — Je suis libre, ici !</div></div></div>
+   <div class="dlg-line right"><div class="dlg-av av-player">🏒</div><div class="dlg-bubble"><div class="dlg-spk">TOI</div><div class="dlg-en">Got it. And if we lose the puck?</div><div class="dlg-fr">Compris. Et si on perd la rondelle ?</div></div></div>
+   <div class="dlg-line"><div class="dlg-av av-coach">🎽</div><div class="dlg-bubble"><div class="dlg-spk">COACH</div><div class="dlg-en">Backcheck immediately — no odd-man rushes. Hold the blue line until you're sure. Let's go boys!</div><div class="dlg-fr">Revenez immédiatement — pas de 2 contre 1 contre nous. Tenez la ligne bleue. Allez les gars !</div></div></div>
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div class="tab-content" id="tf-hockey1">
+   <div class="fc-header"><p>Retourne la carte pour voir la traduction</p><span class="fc-progress-text" id="fc-counter-hockey1">1 / 20</span></div>
+   <div class="fc-wrap"><div class="fc" id="fc-hockey1" onclick="flipCard('fc-hockey1')">
+    <div class="fc-face fc-front"><div class="fc-word" id="fc-hw">Man on!</div><div class="fc-hint">Clique pour révéler 👆</div></div>
+    <div class="fc-face fc-back"><div class="fc-word fc-word-fr" id="fc-ht">Adversaire derrière toi !</div><div class="fc-example" id="fc-he">"Man on! Don't turn around!" → Adversaire derrière toi !</div></div>
+   </div></div>
+   <div class="fc-nav">
+    <button class="fc-btn fc-btn-skip" onclick="nextCard('no','hockey1')">✗ À revoir</button>
+    <button class="fc-btn fc-btn-ok" onclick="nextCard('yes','hockey1')">✓ Je savais</button>
+   </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="tab-content" id="tq-hockey1">
+   <div class="quiz-q" id="qq-hockey1">🏒 Ton coéquipier a la rondelle mais ne voit pas l'adversaire dans son dos. Tu cries :</div>
+   <div class="quiz-opts" id="qo-hockey1">
+    <button class="quiz-opt" onclick="checkAns(this,'wrong','hockey1')">Shoot!</button>
+    <button class="quiz-opt" onclick="checkAns(this,'correct','hockey1')">Man on!</button>
+    <button class="quiz-opt" onclick="checkAns(this,'wrong','hockey1')">I'm open!</button>
+    <button class="quiz-opt" onclick="checkAns(this,'wrong','hockey1')">Clear it!</button>
+   </div>
+   <div class="quiz-fb" id="qf-hockey1"></div>
+  </div>
+ </div>
+</div>
+
+<!-- ── POSITIONS & RÔLES ── -->
+<div class="overlay" id="overlay-positions">
+ <div class="lesson-panel">
+  <div class="lesson-hdr"><h2>📋 Positions &amp; Rôles</h2><button class="close-btn" onclick="closeLesson()">✕</button></div>
+  <div class="lesson-tabs">
+   <button class="tab-btn active" onclick="st(this,'v','positions')">📚 Vocab</button>
+   <button class="tab-btn" onclick="st(this,'d','positions')">💬 Dialogue</button>
+   <button class="tab-btn" onclick="st(this,'f','positions')">🃏 Flashcards</button>
+   <button class="tab-btn" onclick="st(this,'q','positions')">✅ Quiz</button>
+  </div>
+  <div class="tab-content active" id="tv-positions">
+   <div class="vocab-tip">💡 <strong>Astuce :</strong> Les positions en anglais sont les mêmes dans toute l'Amérique du Nord. Maîtrise-les et tu pourras rejoindre n'importe quelle équipe anglophone.</div>
+   <div class="vocab-section-title">🏒 Les joueurs — positions</div>
+   <div class="vocab-grid">
+    <div class="vcard" onclick="speak('Center')"><div class="vcard-play">🔊</div><div class="vcard-en">Center</div><div class="vcard-fr">Centre — mise au jeu + lien</div><div class="vcard-ph">/ˈsɛntər/</div></div>
+    <div class="vcard" onclick="speak('Left wing')"><div class="vcard-play">🔊</div><div class="vcard-en">Left wing</div><div class="vcard-fr">Ailier gauche</div><div class="vcard-ph">/lɛft wɪŋ/</div></div>
+    <div class="vcard" onclick="speak('Right wing')"><div class="vcard-play">🔊</div><div class="vcard-en">Right wing</div><div class="vcard-fr">Ailier droit</div><div class="vcard-ph">/raɪt wɪŋ/</div></div>
+    <div class="vcard" onclick="speak('Forward')"><div class="vcard-play">🔊</div><div class="vcard-en">Forward</div><div class="vcard-fr">Attaquant (générique)</div><div class="vcard-ph">/ˈfɔːrwərd/</div></div>
+    <div class="vcard" onclick="speak('Defenseman')"><div class="vcard-play">🔊</div><div class="vcard-en">Defenseman</div><div class="vcard-fr">Défenseur</div><div class="vcard-ph">/dɪˈfɛnsmən/</div></div>
+    <div class="vcard" onclick="speak('Goalie')"><div class="vcard-play">🔊</div><div class="vcard-en">Goalie</div><div class="vcard-fr">Gardien de but</div><div class="vcard-ph">/ˈɡoʊli/</div></div>
+    <div class="vcard" onclick="speak('Goaltender')"><div class="vcard-play">🔊</div><div class="vcard-en">Goaltender</div><div class="vcard-fr">Gardien (terme officiel)</div><div class="vcard-ph">/ˈɡoʊltɛndər/</div></div>
+    <div class="vcard" onclick="speak('Point man')"><div class="vcard-play">🔊</div><div class="vcard-en">Point man</div><div class="vcard-fr">Défenseur en attaque (ligne bleue)</div><div class="vcard-ph">/pɔɪnt mæn/</div></div>
+    <div class="vcard" onclick="speak('Enforcer')"><div class="vcard-play">🔊</div><div class="vcard-en">Enforcer</div><div class="vcard-fr">Joueur protecteur / bagarreur</div><div class="vcard-ph">/ɪnˈfɔːrsər/</div></div>
+    <div class="vcard" onclick="speak('Sniper')"><div class="vcard-play">🔊</div><div class="vcard-en">Sniper</div><div class="vcard-fr">Buteur précis et redoutable</div><div class="vcard-ph">/ˈsnaɪpər/</div></div>
+    <div class="vcard" onclick="speak('Grinder')"><div class="vcard-play">🔊</div><div class="vcard-en">Grinder</div><div class="vcard-fr">Joueur de travail / combatif</div><div class="vcard-ph">/ˈɡraɪndər/</div></div>
+    <div class="vcard" onclick="speak('Playmaker')"><div class="vcard-play">🔊</div><div class="vcard-en">Playmaker</div><div class="vcard-fr">Créateur de jeu / passeur</div><div class="vcard-ph">/ˈpleɪmeɪkər/</div></div>
+    <div class="vcard" onclick="speak('Captain')"><div class="vcard-play">🔊</div><div class="vcard-en">Captain</div><div class="vcard-fr">Capitaine (porte le "C")</div><div class="vcard-ph">/ˈkæptɪn/</div></div>
+    <div class="vcard" onclick="speak('Alternate captain')"><div class="vcard-play">🔊</div><div class="vcard-en">Alternate captain</div><div class="vcard-fr">Capitaine adjoint (porte le "A")</div><div class="vcard-ph">/ˈɔːltərneɪt/</div></div>
+    <div class="vcard" onclick="speak('Fourth liner')"><div class="vcard-play">🔊</div><div class="vcard-en">Fourth liner</div><div class="vcard-fr">Joueur du 4e trio</div><div class="vcard-ph">/fɔːrθ ˈlaɪnər/</div></div>
+    <div class="vcard" onclick="speak('Scratch')"><div class="vcard-play">🔊</div><div class="vcard-en">Scratch</div><div class="vcard-fr">Joueur retiré de l'alignement</div><div class="vcard-ph">/skrætʃ/</div></div>
+   </div>
+   <div class="vocab-section-title">🏟️ La patinoire — zones &amp; lignes</div>
+   <div class="vocab-grid">
+    <div class="vcard" onclick="speak('Blue line')"><div class="vcard-play">🔊</div><div class="vcard-en">Blue line</div><div class="vcard-fr">Ligne bleue</div><div class="vcard-ph">/bluː laɪn/</div></div>
+    <div class="vcard" onclick="speak('Red line')"><div class="vcard-play">🔊</div><div class="vcard-en">Red line</div><div class="vcard-fr">Ligne rouge (centre)</div><div class="vcard-ph">/rɛd laɪn/</div></div>
+    <div class="vcard" onclick="speak('Neutral zone')"><div class="vcard-play">🔊</div><div class="vcard-en">Neutral zone</div><div class="vcard-fr">Zone neutre</div><div class="vcard-ph">/ˈnjuːtrəl zoʊn/</div></div>
+    <div class="vcard" onclick="speak('Offensive zone')"><div class="vcard-play">🔊</div><div class="vcard-en">Offensive zone</div><div class="vcard-fr">Zone offensive</div><div class="vcard-ph">/əˈfɛnsɪv zoʊn/</div></div>
+    <div class="vcard" onclick="speak('Defensive zone')"><div class="vcard-play">🔊</div><div class="vcard-en">Defensive zone</div><div class="vcard-fr">Zone défensive</div><div class="vcard-ph">/dɪˈfɛnsɪv zoʊn/</div></div>
+    <div class="vcard" onclick="speak('The crease')"><div class="vcard-play">🔊</div><div class="vcard-en">The crease</div><div class="vcard-fr">Demi-cercle du gardien</div><div class="vcard-ph">/ðə kriːs/</div></div>
+    <div class="vcard" onclick="speak('The slot')"><div class="vcard-play">🔊</div><div class="vcard-en">The slot</div><div class="vcard-fr">Couloir de tir (devant le but)</div><div class="vcard-ph">/ðə slɒt/</div></div>
+    <div class="vcard" onclick="speak('The boards')"><div class="vcard-play">🔊</div><div class="vcard-en">The boards</div><div class="vcard-fr">Les bandes</div><div class="vcard-ph">/ðə bɔːrdz/</div></div>
+    <div class="vcard" onclick="speak('The corners')"><div class="vcard-play">🔊</div><div class="vcard-en">The corners</div><div class="vcard-fr">Les coins de la patinoire</div><div class="vcard-ph">/ðə ˈkɔːrnərz/</div></div>
+    <div class="vcard" onclick="speak('The net')"><div class="vcard-play">🔊</div><div class="vcard-en">The net</div><div class="vcard-fr">Le filet / La cage</div><div class="vcard-ph">/ðə nɛt/</div></div>
+    <div class="vcard" onclick="speak('Behind the net')"><div class="vcard-play">🔊</div><div class="vcard-en">Behind the net</div><div class="vcard-fr">Derrière le filet</div><div class="vcard-ph">/bɪˈhaɪnd ðə nɛt/</div></div>
+    <div class="vcard" onclick="speak('The bench')"><div class="vcard-play">🔊</div><div class="vcard-en">The bench</div><div class="vcard-fr">Le banc des joueurs</div><div class="vcard-ph">/ðə bɛntʃ/</div></div>
+    <div class="vcard" onclick="speak('Penalty box')"><div class="vcard-play">🔊</div><div class="vcard-en">Penalty box</div><div class="vcard-fr">Banc des pénalités ("la prison")</div><div class="vcard-ph">/ˈpɛnəlti bɒks/</div></div>
+    <div class="vcard" onclick="speak('Face-off circle')"><div class="vcard-play">🔊</div><div class="vcard-en">Face-off circle</div><div class="vcard-fr">Cercle de mise au jeu</div><div class="vcard-ph">/ˈfeɪs ɒf ˈsɜːrkəl/</div></div>
+    <div class="vcard" onclick="speak('The point')"><div class="vcard-play">🔊</div><div class="vcard-en">The point</div><div class="vcard-fr">La ligne bleue (en attaque)</div><div class="vcard-ph">/ðə pɔɪnt/</div></div>
+    <div class="vcard" onclick="speak('The post')"><div class="vcard-play">🔊</div><div class="vcard-en">The post</div><div class="vcard-fr">Le poteau</div><div class="vcard-ph">/ðə poʊst/</div></div>
+    <div class="vcard" onclick="speak('The crossbar')"><div class="vcard-play">🔊</div><div class="vcard-en">The crossbar</div><div class="vcard-fr">La barre transversale</div><div class="vcard-ph">/ðə ˈkrɒsbɑːr/</div></div>
+    <div class="vcard" onclick="speak('The glass')"><div class="vcard-play">🔊</div><div class="vcard-en">The glass</div><div class="vcard-fr">La vitre (au-dessus des bandes)</div><div class="vcard-ph">/ðə ɡlɑːs/</div></div>
+   </div>
+  </div>
+  <div class="tab-content" id="td-positions">
+   <div class="dlg-scene">📍 <strong>Scène :</strong> Avant le match. Le coach explique les trios à un nouveau joueur.</div>
+   <div class="dlg-line"><div class="dlg-av av-coach">🎽</div><div class="dlg-bubble"><div class="dlg-spk">COACH</div><div class="dlg-en">You're playing center on the first line tonight. Jake is on the left wing, Marcus on the right.</div><div class="dlg-fr">Tu joues centre sur le premier trio ce soir. Jake est à l'ailier gauche, Marcus à droite.</div></div></div>
+   <div class="dlg-line right"><div class="dlg-av av-player">🏒</div><div class="dlg-bubble"><div class="dlg-spk">TOI</div><div class="dlg-en">Got it. And our defensemen — do they pinch often?</div><div class="dlg-fr">Compris. Et nos défenseurs — ils montent souvent ?</div></div></div>
+   <div class="dlg-line"><div class="dlg-av av-coach">🎽</div><div class="dlg-bubble"><div class="dlg-spk">COACH</div><div class="dlg-en">One at a time. The point man pinches when we control the puck in the offensive zone. If we lose it, everyone backchecks — no odd-man rushes.</div><div class="dlg-fr">Un à la fois. Le défenseur monte quand on contrôle en zone offensive. Si on perd, tout le monde revient — pas de montées en supériorité.</div></div></div>
+   <div class="dlg-line right"><div class="dlg-av av-player">🏒</div><div class="dlg-bubble"><div class="dlg-spk">TOI</div><div class="dlg-en">Should I crash the net or stay in the slot?</div><div class="dlg-fr">Je dois foncer sur le filet ou rester dans le couloir ?</div></div></div>
+   <div class="dlg-line"><div class="dlg-av av-coach">🎽</div><div class="dlg-bubble"><div class="dlg-spk">COACH</div><div class="dlg-en">Stay in the slot and screen the goalie on every shot. You're a sniper — your job is to score, not to fight in the corners.</div><div class="dlg-fr">Reste dans le couloir et cache le gardien à chaque tir. Tu es un buteur — ton rôle c'est marquer, pas te battre dans les coins.</div></div></div>
+  </div>
+  <div class="tab-content" id="tf-positions">
+   <div class="fc-header"><p>Retourne la carte pour voir la traduction</p><span class="fc-progress-text" id="fc-counter-positions">1 / 18</span></div>
+   <div class="fc-wrap"><div class="fc" id="fc-positions" onclick="flipCard('fc-positions')">
+    <div class="fc-face fc-front"><div class="fc-word" id="fc-pw">Center</div><div class="fc-hint">Clique pour révéler 👆</div></div>
+    <div class="fc-face fc-back"><div class="fc-word fc-word-fr" id="fc-pt">Centre</div><div class="fc-example" id="fc-pe">"You're playing center on the first line." → Tu joues centre sur le premier trio.</div></div>
+   </div></div>
+   <div class="fc-nav"><button class="fc-btn fc-btn-skip" onclick="nextCard('no','positions')">✗ À revoir</button><button class="fc-btn fc-btn-ok" onclick="nextCard('yes','positions')">✓ Je savais</button></div>
+  </div>
+  <div class="tab-content" id="tq-positions">
+   <div class="quiz-q" id="qq-positions">📋 La zone dangereuse directement devant le but, idéale pour tirer, s'appelle :</div>
+   <div class="quiz-opts" id="qo-positions"><button class="quiz-opt" onclick="checkAns(this,'wrong','positions')">The crease</button><button class="quiz-opt" onclick="checkAns(this,'correct','positions')">The slot</button><button class="quiz-opt" onclick="checkAns(this,'wrong','positions')">The corner</button><button class="quiz-opt" onclick="checkAns(this,'wrong','positions')">The bench</button></div>
+   <div class="quiz-fb" id="qf-positions"></div>
+  </div>
+ </div>
+</div>
+
+<!-- ── LOCKER ROOM ── -->
+<div class="overlay" id="overlay-locker">
+ <div class="lesson-panel">
+  <div class="lesson-hdr"><h2>🏠 Locker Room Talk</h2><button class="close-btn" onclick="closeLesson()">✕</button></div>
+  <div class="lesson-tabs">
+   <button class="tab-btn active" onclick="st(this,'v','locker')">📚 Vocab</button>
+   <button class="tab-btn" onclick="st(this,'d','locker')">💬 Dialogue</button>
+   <button class="tab-btn" onclick="st(this,'f','locker')">🃏 Flashcards</button>
+   <button class="tab-btn" onclick="st(this,'q','locker')">✅ Quiz</button>
+  </div>
+  <div class="tab-content active" id="tv-locker">
+   <div class="vocab-tip">💡 <strong>Astuce :</strong> Le vestiaire c'est là où les liens se créent. Maîtrise ces expressions et tu seras rapidement considéré comme un coéquipier à part entière.</div>
+   <div class="vocab-section-title">💪 Encouragements &amp; motivation</div>
+   <div class="vocab-grid">
+    <div class="vcard" onclick="speak('Let us go boys!')"><div class="vcard-play">🔊</div><div class="vcard-en">Let's go boys!</div><div class="vcard-fr">Allez les gars !</div><div class="vcard-ph">/lɛts ɡoʊ bɔɪz/</div></div>
+    <div class="vcard" onclick="speak('Come on!')"><div class="vcard-play">🔊</div><div class="vcard-en">Come on!</div><div class="vcard-fr">Allez ! / Courage !</div><div class="vcard-ph">/kʌm ɒn/</div></div>
+    <div class="vcard" onclick="speak('You got this!')"><div class="vcard-play">🔊</div><div class="vcard-en">You got this!</div><div class="vcard-fr">T'as ça ! / Tu vas y arriver !</div><div class="vcard-ph">/juː ɡɒt ðɪs/</div></div>
+    <div class="vcard" onclick="speak('We have got this!')"><div class="vcard-play">🔊</div><div class="vcard-en">We've got this!</div><div class="vcard-fr">On va y arriver !</div><div class="vcard-ph">/wiːv ɡɒt ðɪs/</div></div>
+    <div class="vcard" onclick="speak('Keep it up!')"><div class="vcard-play">🔊</div><div class="vcard-en">Keep it up!</div><div class="vcard-fr">Continue comme ça !</div><div class="vcard-ph">/kiːp ɪt ʌp/</div></div>
+    <div class="vcard" onclick="speak('Shake it off!')"><div class="vcard-play">🔊</div><div class="vcard-en">Shake it off!</div><div class="vcard-fr">Secoue-toi, oublie ça !</div><div class="vcard-ph">/ʃeɪk ɪt ɒf/</div></div>
+    <div class="vcard" onclick="speak('Heads up, next shift!')"><div class="vcard-play">🔊</div><div class="vcard-en">Heads up, next shift!</div><div class="vcard-fr">Relève la tête, prochaine mise en jeu !</div><div class="vcard-ph">/hɛdz ʌp nɛkst ʃɪft/</div></div>
+    <div class="vcard" onclick="speak('Push through!')"><div class="vcard-play">🔊</div><div class="vcard-en">Push through!</div><div class="vcard-fr">Pousse à fond, accroche-toi !</div><div class="vcard-ph">/pʊʃ θruː/</div></div>
+    <div class="vcard" onclick="speak('Dig deep!')"><div class="vcard-play">🔊</div><div class="vcard-en">Dig deep!</div><div class="vcard-fr">Puise dans tes ressources !</div><div class="vcard-ph">/dɪɡ diːp/</div></div>
+    <div class="vcard" onclick="speak('Stay focused!')"><div class="vcard-play">🔊</div><div class="vcard-en">Stay focused!</div><div class="vcard-fr">Reste concentré !</div><div class="vcard-ph">/steɪ ˈfoʊkəst/</div></div>
+   </div>
+   <div class="vocab-section-title">🎉 Félicitations &amp; réactions</div>
+   <div class="vocab-grid">
+    <div class="vcard" onclick="speak('Good job!')"><div class="vcard-play">🔊</div><div class="vcard-en">Good job!</div><div class="vcard-fr">Bien joué !</div><div class="vcard-ph">/ɡʊd dʒɒb/</div></div>
+    <div class="vcard" onclick="speak('Nice shot!')"><div class="vcard-play">🔊</div><div class="vcard-en">Nice shot!</div><div class="vcard-fr">Beau tir !</div><div class="vcard-ph">/naɪs ʃɒt/</div></div>
+    <div class="vcard" onclick="speak('Great save!')"><div class="vcard-play">🔊</div><div class="vcard-en">Great save!</div><div class="vcard-fr">Super arrêt !</div><div class="vcard-ph">/ɡreɪt seɪv/</div></div>
+    <div class="vcard" onclick="speak('What a pass!')"><div class="vcard-play">🔊</div><div class="vcard-en">What a pass!</div><div class="vcard-fr">Quelle passe !</div><div class="vcard-ph">/wɒt ə pɑːs/</div></div>
+    <div class="vcard" onclick="speak('That was elite!')"><div class="vcard-play">🔊</div><div class="vcard-en">That was elite!</div><div class="vcard-fr">C'était au top ! / Elite !</div><div class="vcard-ph">/ðæt wɒz ɪˈliːt/</div></div>
+    <div class="vcard" onclick="speak('You lit the lamp!')"><div class="vcard-play">🔊</div><div class="vcard-en">You lit the lamp!</div><div class="vcard-fr">T'as allumé la lumière ! (but)</div><div class="vcard-ph">/juː lɪt ðə læmp/</div></div>
+    <div class="vcard" onclick="speak('You played a great game!')"><div class="vcard-play">🔊</div><div class="vcard-en">You played a great game!</div><div class="vcard-fr">T'as fait un super match !</div><div class="vcard-ph">/juː pleɪd ə ɡreɪt ɡeɪm/</div></div>
+    <div class="vcard" onclick="speak('That was a beauty!')"><div class="vcard-play">🔊</div><div class="vcard-en">That was a beauty!</div><div class="vcard-fr">C'était magnifique ! (argot hockey)</div><div class="vcard-ph">/ðæt wɒz ə ˈbjuːti/</div></div>
+   </div>
+   <div class="vocab-section-title">🗣️ Conversations quotidiennes au vestiaire</div>
+   <div class="vocab-grid">
+    <div class="vcard" onclick="speak('How did the game go?')"><div class="vcard-play">🔊</div><div class="vcard-en">How did the game go?</div><div class="vcard-fr">Comment s'est passé le match ?</div><div class="vcard-ph">/haʊ dɪd ðə ɡeɪm ɡoʊ/</div></div>
+    <div class="vcard" onclick="speak('That was a tough loss.')"><div class="vcard-play">🔊</div><div class="vcard-en">That was a tough loss.</div><div class="vcard-fr">C'était une défaite difficile.</div><div class="vcard-ph">/ðæt wɒz ə tʌf lɒs/</div></div>
+    <div class="vcard" onclick="speak('We will get them next time.')"><div class="vcard-play">🔊</div><div class="vcard-en">We'll get them next time.</div><div class="vcard-fr">On les aura la prochaine fois.</div><div class="vcard-ph">/wiːl ɡɛt ðɛm nɛkst taɪm/</div></div>
+    <div class="vcard" onclick="speak('I should have scored that.')"><div class="vcard-play">🔊</div><div class="vcard-en">I should have scored that.</div><div class="vcard-fr">J'aurais dû marquer celui-là.</div><div class="vcard-ph">/aɪ ʃʊd hæv skɔːrd ðæt/</div></div>
+    <div class="vcard" onclick="speak('Are you ready for the warm-up?')"><div class="vcard-play">🔊</div><div class="vcard-en">Ready for warm-up?</div><div class="vcard-fr">Prêt pour l'échauffement ?</div><div class="vcard-ph">/ˈrɛdi fɔːr ˈwɔːrmʌp/</div></div>
+    <div class="vcard" onclick="speak('Who is buying drinks after?')"><div class="vcard-play">🔊</div><div class="vcard-en">Who's buying drinks after?</div><div class="vcard-fr">Qui paie les verres après ?</div><div class="vcard-ph">/huːz ˈbaɪɪŋ drɪŋks ˈɑːftər/</div></div>
+    <div class="vcard" onclick="speak('Nice pass out there!')"><div class="vcard-play">🔊</div><div class="vcard-en">Nice pass out there!</div><div class="vcard-fr">Belle passe sur la glace !</div><div class="vcard-ph">/naɪs pɑːs aʊt ðɛər/</div></div>
+    <div class="vcard" onclick="speak('We need to work on our power play.')"><div class="vcard-play">🔊</div><div class="vcard-en">We need to work on our PP.</div><div class="vcard-fr">On doit bosser notre sup. numérique.</div><div class="vcard-ph">/wiː niːd tə wɜːrk ɒn aʊər piːpiː/</div></div>
+    <div class="vcard" onclick="speak('Tape your stick better.')"><div class="vcard-play">🔊</div><div class="vcard-en">Tape your stick better.</div><div class="vcard-fr">Tape mieux ton bâton.</div><div class="vcard-ph">/teɪp jɔːr stɪk ˈbɛtər/</div></div>
+    <div class="vcard" onclick="speak('Your gear stinks, man.')"><div class="vcard-play">🔊</div><div class="vcard-en">Your gear stinks, man.</div><div class="vcard-fr">Ton équipement pue, mec ! (humour)</div><div class="vcard-ph">/jɔːr ɡɪər stɪŋks mæn/</div></div>
+    <div class="vcard" onclick="speak('I played a terrible game.')"><div class="vcard-play">🔊</div><div class="vcard-en">I played a terrible game.</div><div class="vcard-fr">J'ai fait un match nul.</div><div class="vcard-ph">/aɪ pleɪd ə ˈtɛrɪbəl ɡeɪm/</div></div>
+    <div class="vcard" onclick="speak('Video review tomorrow.')"><div class="vcard-play">🔊</div><div class="vcard-en">Video review tomorrow.</div><div class="vcard-fr">Revue vidéo demain.</div><div class="vcard-ph">/ˈvɪdiəʊ rɪˈvjuː təˈmɒrəʊ/</div></div>
+   </div>
+  </div>
+  <div class="tab-content" id="td-locker">
+   <div class="dlg-scene">📍 <strong>Scène :</strong> Défaite 3-2 en prolongation. Le coach entre dans le vestiaire silencieux.</div>
+   <div class="dlg-line"><div class="dlg-av av-coach">🎽</div><div class="dlg-bubble"><div class="dlg-spk">COACH</div><div class="dlg-en">Heads up, everyone. That was a tough loss, but we played hard. I'm proud of this group.</div><div class="dlg-fr">Relevez la tête. Défaite difficile, mais on s'est battu. Je suis fier de ce groupe.</div></div></div>
+   <div class="dlg-line right"><div class="dlg-av av-player">🏒</div><div class="dlg-bubble"><div class="dlg-spk">TOI</div><div class="dlg-en">Coach, I should have scored on that two-on-one in the second period. I went backhand when I should've gone glove side.</div><div class="dlg-fr">Coach, j'aurais dû marquer sur ce 2 contre 1 en 2e tiers. J'ai pris le revers quand j'aurais dû viser côté gant.</div></div></div>
+   <div class="dlg-line"><div class="dlg-av av-coach">🎽</div><div class="dlg-bubble"><div class="dlg-spk">COACH</div><div class="dlg-en">Shake it off. You created the chance — that's what matters. Video review tomorrow at 9. Now go recover.</div><div class="dlg-fr">Secoue-toi. T'as créé l'occasion — c'est ce qui compte. Revue vidéo demain à 9h. Maintenant va récupérer.</div></div></div>
+   <div class="dlg-line"><div class="dlg-av av-other">🤝</div><div class="dlg-bubble"><div class="dlg-spk">COÉQUIPIER</div><div class="dlg-en">Great game tonight, bro. That pass in the third was a beauty.</div><div class="dlg-fr">Super match ce soir, frérot. La passe au 3e était magnifique.</div></div></div>
+   <div class="dlg-line right"><div class="dlg-av av-player">🏒</div><div class="dlg-bubble"><div class="dlg-spk">TOI</div><div class="dlg-en">Thanks man! Who's buying drinks? We'll get them next time.</div><div class="dlg-fr">Merci mec ! Qui paie les verres ? On les aura la prochaine fois.</div></div></div>
+  </div>
+  <div class="tab-content" id="tf-locker">
+   <div class="fc-header"><p>Retourne la carte pour voir la traduction</p><span class="fc-progress-text" id="fc-counter-locker">1 / 18</span></div>
+   <div class="fc-wrap"><div class="fc" id="fc-locker" onclick="flipCard('fc-locker')">
+    <div class="fc-face fc-front"><div class="fc-word" id="fc-lw">Let's go boys!</div><div class="fc-hint">Clique pour révéler 👆</div></div>
+    <div class="fc-face fc-back"><div class="fc-word fc-word-fr" id="fc-lt">Allez les gars !</div><div class="fc-example" id="fc-le">"Let's go boys, one more period, dig deep!" → Allez, encore un tiers !</div></div>
+   </div></div>
+   <div class="fc-nav"><button class="fc-btn fc-btn-skip" onclick="nextCard('no','locker')">✗ À revoir</button><button class="fc-btn fc-btn-ok" onclick="nextCard('yes','locker')">✓ Je savais</button></div>
+  </div>
+  <div class="tab-content" id="tq-locker">
+   <div class="quiz-q" id="qq-locker">🏠 Ton coéquipier est démoralisé après avoir raté un tir facile. Tu lui dis :</div>
+   <div class="quiz-opts" id="qo-locker"><button class="quiz-opt" onclick="checkAns(this,'wrong','locker')">That was terrible!</button><button class="quiz-opt" onclick="checkAns(this,'correct','locker')">Shake it off! You got this!</button><button class="quiz-opt" onclick="checkAns(this,'wrong','locker')">You should have scored.</button><button class="quiz-opt" onclick="checkAns(this,'wrong','locker')">Next time shoot harder.</button></div>
+   <div class="quiz-fb" id="qf-locker"></div>
+  </div>
+ </div>
+</div>
+
+<!-- ── GAME SITUATIONS ── -->
+<div class="overlay" id="overlay-gamesit">
+ <div class="lesson-panel">
+  <div class="lesson-hdr"><h2>🎮 Game Situations</h2><button class="close-btn" onclick="closeLesson()">✕</button></div>
+  <div class="lesson-tabs">
+   <button class="tab-btn active" onclick="st(this,'v','gamesit')">📚 Vocab</button>
+   <button class="tab-btn" onclick="st(this,'d','gamesit')">💬 Dialogue</button>
+   <button class="tab-btn" onclick="st(this,'f','gamesit')">🃏 Flashcards</button>
+   <button class="tab-btn" onclick="st(this,'q','gamesit')">✅ Quiz</button>
+  </div>
+  <div class="tab-content active" id="tv-gamesit">
+   <div class="vocab-tip">💡 <strong>Astuce :</strong> Ces termes apparaissent dans tous les commentaires de la NHL. Les maîtriser te permettra de comprendre les discussions tactiques avec n'importe quel joueur nord-américain.</div>
+   <div class="vocab-section-title">⚡ Power play — supériorité numérique</div>
+   <div class="vocab-grid">
+    <div class="vcard" onclick="speak('Power play')"><div class="vcard-play">🔊</div><div class="vcard-en">Power play</div><div class="vcard-fr">Supériorité numérique (5 vs 4)</div><div class="vcard-ph">/ˈpaʊər pleɪ/</div></div>
+    <div class="vcard" onclick="speak('Set up the umbrella!')"><div class="vcard-play">🔊</div><div class="vcard-en">Set up the umbrella!</div><div class="vcard-fr">Formation parapluie !</div><div class="vcard-ph">/sɛt ʌp ðə ʌmˈbrɛlə/</div></div>
+    <div class="vcard" onclick="speak('One timer!')"><div class="vcard-play">🔊</div><div class="vcard-en">One-timer!</div><div class="vcard-fr">Tir direct sans contrôle</div><div class="vcard-ph">/wʌn ˈtaɪmər/</div></div>
+    <div class="vcard" onclick="speak('Move the puck quickly!')"><div class="vcard-play">🔊</div><div class="vcard-en">Move the puck quickly!</div><div class="vcard-fr">Fais circuler vite !</div><div class="vcard-ph">/muːv ðə pʌk ˈkwɪkli/</div></div>
+    <div class="vcard" onclick="speak('Change it up!')"><div class="vcard-play">🔊</div><div class="vcard-en">Change it up!</div><div class="vcard-fr">Change de formation !</div><div class="vcard-ph">/tʃeɪndʒ ɪt ʌp/</div></div>
+    <div class="vcard" onclick="speak('Overload the strong side!')"><div class="vcard-play">🔊</div><div class="vcard-en">Overload the strong side!</div><div class="vcard-fr">Surcharge le côté fort !</div><div class="vcard-ph">/ˈoʊvərloʊd ðə strɒŋ saɪd/</div></div>
+    <div class="vcard" onclick="speak('Shoot through the screen!')"><div class="vcard-play">🔊</div><div class="vcard-en">Shoot through the screen!</div><div class="vcard-fr">Tire à travers l'écran !</div><div class="vcard-ph">/ʃuːt θruː ðə skriːn/</div></div>
+    <div class="vcard" onclick="speak('Sixty seconds left on the power play!')"><div class="vcard-play">🔊</div><div class="vcard-en">60 seconds left!</div><div class="vcard-fr">60 secondes restantes !</div><div class="vcard-ph">/ˈsɪksti ˈsɛkəndz lɛft/</div></div>
+   </div>
+   <div class="vocab-section-title">🛡️ Penalty kill — infériorité numérique</div>
+   <div class="vocab-grid">
+    <div class="vcard" onclick="speak('Penalty kill')"><div class="vcard-play">🔊</div><div class="vcard-en">Penalty kill</div><div class="vcard-fr">Infériorité numérique</div><div class="vcard-ph">/ˈpɛnəlti kɪl/</div></div>
+    <div class="vcard" onclick="speak('Box it up!')"><div class="vcard-play">🔊</div><div class="vcard-en">Box it up!</div><div class="vcard-fr">Formation en carré !</div><div class="vcard-ph">/bɒks ɪt ʌp/</div></div>
+    <div class="vcard" onclick="speak('Pressure the puck carrier!')"><div class="vcard-play">🔊</div><div class="vcard-en">Pressure the puck carrier!</div><div class="vcard-fr">Presse le porteur !</div><div class="vcard-ph">/ˈprɛʃər ðə pʌk ˈkæriər/</div></div>
+    <div class="vcard" onclick="speak('Clear the zone!')"><div class="vcard-play">🔊</div><div class="vcard-en">Clear the zone!</div><div class="vcard-fr">Dégage la zone !</div><div class="vcard-ph">/klɪər ðə zoʊn/</div></div>
+    <div class="vcard" onclick="speak('Hang on!')"><div class="vcard-play">🔊</div><div class="vcard-en">Hang on!</div><div class="vcard-fr">Tiens bon !</div><div class="vcard-ph">/hæŋ ɒn/</div></div>
+    <div class="vcard" onclick="speak('Short handed goal!')"><div class="vcard-play">🔊</div><div class="vcard-en">Short-handed goal!</div><div class="vcard-fr">But en infériorité numérique !</div><div class="vcard-ph">/ʃɔːrt ˈhændɪd ɡoʊl/</div></div>
+    <div class="vcard" onclick="speak('Protect the middle!')"><div class="vcard-play">🔊</div><div class="vcard-en">Protect the middle!</div><div class="vcard-fr">Protège le centre !</div><div class="vcard-ph">/prəˈtɛkt ðə ˈmɪdəl/</div></div>
+    <div class="vcard" onclick="speak('Block the shot!')"><div class="vcard-play">🔊</div><div class="vcard-en">Block the shot!</div><div class="vcard-fr">Bloque le tir !</div><div class="vcard-ph">/blɒk ðə ʃɒt/</div></div>
+   </div>
+   <div class="vocab-section-title">🕐 Fin de match — Overtime &amp; Shootout</div>
+   <div class="vocab-grid">
+    <div class="vcard" onclick="speak('Overtime!')"><div class="vcard-play">🔊</div><div class="vcard-en">Overtime!</div><div class="vcard-fr">Prolongation !</div><div class="vcard-ph">/ˈoʊvərtaɪm/</div></div>
+    <div class="vcard" onclick="speak('Sudden death!')"><div class="vcard-play">🔊</div><div class="vcard-en">Sudden death!</div><div class="vcard-fr">Mort subite — 1er but gagne !</div><div class="vcard-ph">/ˈsʌdən dɛθ/</div></div>
+    <div class="vcard" onclick="speak('Shootout!')"><div class="vcard-play">🔊</div><div class="vcard-en">Shootout!</div><div class="vcard-fr">Tirs au but !</div><div class="vcard-ph">/ˈʃuːtaʊt/</div></div>
+    <div class="vcard" onclick="speak('Go top shelf!')"><div class="vcard-play">🔊</div><div class="vcard-en">Go top shelf!</div><div class="vcard-fr">Vise sous la barre !</div><div class="vcard-ph">/ɡoʊ tɒp ʃɛlf/</div></div>
+    <div class="vcard" onclick="speak('Deke him out!')"><div class="vcard-play">🔊</div><div class="vcard-en">Deke him out!</div><div class="vcard-fr">Feinte-le / Passe-le !</div><div class="vcard-ph">/diːk hɪm aʊt/</div></div>
+    <div class="vcard" onclick="speak('Stay disciplined!')"><div class="vcard-play">🔊</div><div class="vcard-en">Stay disciplined!</div><div class="vcard-fr">Reste discipliné, pas de pénalités !</div><div class="vcard-ph">/steɪ ˈdɪsɪplɪnd/</div></div>
+    <div class="vcard" onclick="speak('Bury it!')"><div class="vcard-play">🔊</div><div class="vcard-en">Bury it!</div><div class="vcard-fr">Mets-la dedans ! (marque ce but !)</div><div class="vcard-ph">/ˈbɛri ɪt/</div></div>
+    <div class="vcard" onclick="speak('Back on your heels!')"><div class="vcard-play">🔊</div><div class="vcard-en">Back on your heels!</div><div class="vcard-fr">Recule pas, reste proactif !</div><div class="vcard-ph">/bæk ɒn jɔːr hiːlz/</div></div>
+    <div class="vcard" onclick="speak('Game seven mentality!')"><div class="vcard-play">🔊</div><div class="vcard-en">Game 7 mentality!</div><div class="vcard-fr">Mentalité de match décisif !</div><div class="vcard-ph">/ɡeɪm ˈsɛvən mɛnˈtæləti/</div></div>
+    <div class="vcard" onclick="speak('Win this, we go to the finals!')"><div class="vcard-play">🔊</div><div class="vcard-en">Win this, we're in the finals!</div><div class="vcard-fr">On gagne, on est en finale !</div><div class="vcard-ph">/wɪn ðɪs wiːr ɪn ðə ˈfaɪnəlz/</div></div>
+   </div>
+  </div>
+  <div class="tab-content" id="td-gamesit">
+   <div class="dlg-scene">📍 <strong>Scène :</strong> Score 2-2, 90 secondes restantes. Time-out. Tu es sur le power play.</div>
+   <div class="dlg-line"><div class="dlg-av av-coach">🎽</div><div class="dlg-bubble"><div class="dlg-spk">COACH</div><div class="dlg-en">Power play! Set up the umbrella. Pass it to the point, then one-timer on the screen. Game 7 mentality — bury it!</div><div class="dlg-fr">Supériorité ! Formation parapluie. Passe à la ligne bleue, puis tir direct sur l'écran. Mentalité match 7 — mets-la dedans !</div></div></div>
+   <div class="dlg-line right"><div class="dlg-av av-player">🏒</div><div class="dlg-bubble"><div class="dlg-spk">TOI</div><div class="dlg-en">If we don't score, we go to overtime — sudden death?</div><div class="dlg-fr">Si on marque pas, on va en prolongation — mort subite ?</div></div></div>
+   <div class="dlg-line"><div class="dlg-av av-coach">🎽</div><div class="dlg-bubble"><div class="dlg-spk">COACH</div><div class="dlg-en">Yes. And if it goes to a shootout, you're taking the first shot. Go top shelf, glove side. You've got this.</div><div class="dlg-fr">Oui. Et si ça va aux tirs au but, tu tires en premier. Vise sous la barre, côté gant. T'as ça.</div></div></div>
+  </div>
+  <div class="tab-content" id="tf-gamesit">
+   <div class="fc-header"><p>Retourne la carte pour voir la traduction</p><span class="fc-progress-text" id="fc-counter-gamesit">1 / 16</span></div>
+   <div class="fc-wrap"><div class="fc" id="fc-gamesit" onclick="flipCard('fc-gamesit')">
+    <div class="fc-face fc-front"><div class="fc-word" id="fc-gw">Sudden death</div><div class="fc-hint">Clique pour révéler 👆</div></div>
+    <div class="fc-face fc-back"><div class="fc-word fc-word-fr" id="fc-gt">Mort subite</div><div class="fc-example" id="fc-ge">"Sudden death — first goal wins the game!" → Mort subite — le premier but gagne !</div></div>
+   </div></div>
+   <div class="fc-nav"><button class="fc-btn fc-btn-skip" onclick="nextCard('no','gamesit')">✗ À revoir</button><button class="fc-btn fc-btn-ok" onclick="nextCard('yes','gamesit')">✓ Je savais</button></div>
+  </div>
+  <div class="tab-content" id="tq-gamesit">
+   <div class="quiz-q" id="qq-gamesit">🎮 En infériorité numérique (4 vs 5), le coach crie la formation défensive :</div>
+   <div class="quiz-opts" id="qo-gamesit"><button class="quiz-opt" onclick="checkAns(this,'wrong','gamesit')">Set up the umbrella!</button><button class="quiz-opt" onclick="checkAns(this,'correct','gamesit')">Box it up!</button><button class="quiz-opt" onclick="checkAns(this,'wrong','gamesit')">Crash the net!</button><button class="quiz-opt" onclick="checkAns(this,'wrong','gamesit')">One-timer!</button></div>
+   <div class="quiz-fb" id="qf-gamesit"></div>
+  </div>
+ </div>
+</div>
+
+<!-- ── RESTAURANT ── -->
+<div class="overlay" id="overlay-restaurant">
+ <div class="lesson-panel">
+  <div class="lesson-hdr"><h2>🍽️ At the Restaurant</h2><button class="close-btn" onclick="closeLesson()">✕</button></div>
+  <div class="lesson-tabs">
+   <button class="tab-btn active" onclick="st(this,'v','restaurant')">📚 Vocab</button>
+   <button class="tab-btn" onclick="st(this,'d','restaurant')">💬 Dialogue</button>
+   <button class="tab-btn" onclick="st(this,'f','restaurant')">🃏 Flashcards</button>
+   <button class="tab-btn" onclick="st(this,'q','restaurant')">✅ Quiz</button>
+  </div>
+  <div class="tab-content active" id="tv-restaurant">
+   <div class="vocab-tip gold-tip">💡 <strong>Astuce :</strong> Le restaurant est souvent le 1er défi en voyage. Maîtrise ces phrases et tu géreras n'importe quelle situation — tournoi au Canada ou aux États-Unis.</div>
+   <div class="vocab-section-title gold-title">🍽️ Commandes &amp; demandes essentielles</div>
+   <div class="vocab-grid">
+    <div class="vcard gold-vcard" onclick="speak('Can I have the menu, please?')"><div class="vcard-play">🔊</div><div class="vcard-en">Can I have the menu?</div><div class="vcard-fr">Puis-je avoir la carte ?</div><div class="vcard-ph">/kæn aɪ hæv ðə ˈmɛnjuː/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('I would like the steak, please.')"><div class="vcard-play">🔊</div><div class="vcard-en">I'd like the steak, please.</div><div class="vcard-fr">Je voudrais le steak, SVP.</div><div class="vcard-ph">/aɪd laɪk ðə steɪk/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('What do you recommend?')"><div class="vcard-play">🔊</div><div class="vcard-en">What do you recommend?</div><div class="vcard-fr">Qu'est-ce que vous conseillez ?</div><div class="vcard-ph">/wɒt duː juː ˌrɛkəˈmɛnd/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('What is the special today?')"><div class="vcard-play">🔊</div><div class="vcard-en">What's the special today?</div><div class="vcard-fr">Quel est le plat du jour ?</div><div class="vcard-ph">/wɒts ðə ˈspɛʃəl təˈdeɪ/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Excuse me!')"><div class="vcard-play">🔊</div><div class="vcard-en">Excuse me!</div><div class="vcard-fr">Excusez-moi ! (appeler le serveur)</div><div class="vcard-ph">/ɪkˈskjuːz miː/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Some water, please.')"><div class="vcard-play">🔊</div><div class="vcard-en">Some water, please.</div><div class="vcard-fr">De l'eau, s'il vous plaît.</div><div class="vcard-ph">/sʌm ˈwɔːtər pliːz/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('A table for six, please.')"><div class="vcard-play">🔊</div><div class="vcard-en">A table for six, please.</div><div class="vcard-fr">Une table pour six, SVP.</div><div class="vcard-ph">/ə ˈteɪbəl fɔːr sɪks/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('To go, please.')"><div class="vcard-play">🔊</div><div class="vcard-en">To go, please.</div><div class="vcard-fr">À emporter, SVP.</div><div class="vcard-ph">/tə ɡoʊ pliːz/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Is this gluten free?')"><div class="vcard-play">🔊</div><div class="vcard-en">Is this gluten-free?</div><div class="vcard-fr">C'est sans gluten ?</div><div class="vcard-ph">/ɪz ðɪs ˈɡluːtən friː/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('I am allergic to nuts.')"><div class="vcard-play">🔊</div><div class="vcard-en">I'm allergic to nuts.</div><div class="vcard-fr">Je suis allergique aux noix.</div><div class="vcard-ph">/aɪm əˈlɜːrdʒɪk tə nʌts/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('No onions, please.')"><div class="vcard-play">🔊</div><div class="vcard-en">No onions, please.</div><div class="vcard-fr">Sans oignons, SVP.</div><div class="vcard-ph">/noʊ ˈʌnjənz pliːz/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('On the side, please.')"><div class="vcard-play">🔊</div><div class="vcard-en">On the side, please.</div><div class="vcard-fr">À part, SVP. (sauce, etc.)</div><div class="vcard-ph">/ɒn ðə saɪd pliːz/</div></div>
+   </div>
+   <div class="vocab-section-title gold-title">🥩 Cuisson &amp; préférences</div>
+   <div class="vocab-grid">
+    <div class="vcard gold-vcard" onclick="speak('Rare, please.')"><div class="vcard-play">🔊</div><div class="vcard-en">Rare</div><div class="vcard-fr">Saignant</div><div class="vcard-ph">/rɛər/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Medium rare, please.')"><div class="vcard-play">🔊</div><div class="vcard-en">Medium rare</div><div class="vcard-fr">Entre saignant et à point</div><div class="vcard-ph">/ˈmiːdiəm rɛər/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Medium, please.')"><div class="vcard-play">🔊</div><div class="vcard-en">Medium</div><div class="vcard-fr">À point</div><div class="vcard-ph">/ˈmiːdiəm/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Well done, please.')"><div class="vcard-play">🔊</div><div class="vcard-en">Well done</div><div class="vcard-fr">Bien cuit</div><div class="vcard-ph">/wɛl dʌn/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Extra crispy, please.')"><div class="vcard-play">🔊</div><div class="vcard-en">Extra crispy</div><div class="vcard-fr">Très croustillant</div><div class="vcard-ph">/ˈɛkstrə ˈkrɪspi/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Light on the salt, please.')"><div class="vcard-play">🔊</div><div class="vcard-en">Light on the salt.</div><div class="vcard-fr">Peu de sel, SVP.</div><div class="vcard-ph">/laɪt ɒn ðə sɔːlt/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Can I substitute fries for a salad?')"><div class="vcard-play">🔊</div><div class="vcard-en">Can I substitute fries?</div><div class="vcard-fr">Puis-je changer les frites ?</div><div class="vcard-ph">/kæn aɪ ˈsʌbstɪtjuːt fraɪz/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('No dairy, please.')"><div class="vcard-play">🔊</div><div class="vcard-en">No dairy, please.</div><div class="vcard-fr">Sans produits laitiers, SVP.</div><div class="vcard-ph">/noʊ ˈdɛəri pliːz/</div></div>
+   </div>
+   <div class="vocab-section-title gold-title">💳 Paiement, additions &amp; politesse</div>
+   <div class="vocab-grid">
+    <div class="vcard gold-vcard" onclick="speak('The bill, please.')"><div class="vcard-play">🔊</div><div class="vcard-en">The bill, please.</div><div class="vcard-fr">L'addition, SVP.</div><div class="vcard-ph">/ðə bɪl pliːz/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Can we split the bill?')"><div class="vcard-play">🔊</div><div class="vcard-en">Can we split the bill?</div><div class="vcard-fr">On peut payer séparément ?</div><div class="vcard-ph">/kæn wiː splɪt ðə bɪl/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Keep the change.')"><div class="vcard-play">🔊</div><div class="vcard-en">Keep the change.</div><div class="vcard-fr">Gardez la monnaie.</div><div class="vcard-ph">/kiːp ðə tʃeɪndʒ/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Do you accept credit cards?')"><div class="vcard-play">🔊</div><div class="vcard-en">Do you accept cards?</div><div class="vcard-fr">Vous acceptez les cartes ?</div><div class="vcard-ph">/duː juː əkˈsɛpt kɑːrdz/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Is service included?')"><div class="vcard-play">🔊</div><div class="vcard-en">Is service included?</div><div class="vcard-fr">Le service est compris ?</div><div class="vcard-ph">/ɪz ˈsɜːrvɪs ɪnˈkluːdɪd/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Could I get a doggy bag?')"><div class="vcard-play">🔊</div><div class="vcard-en">Can I get a doggy bag?</div><div class="vcard-fr">Je peux emporter les restes ?</div><div class="vcard-ph">/kæn aɪ ɡɛt ə ˈdɒɡi bæɡ/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('It was delicious!')"><div class="vcard-play">🔊</div><div class="vcard-en">It was delicious!</div><div class="vcard-fr">C'était délicieux !</div><div class="vcard-ph">/ɪt wɒz dɪˈlɪʃəs/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Compliments to the chef!')"><div class="vcard-play">🔊</div><div class="vcard-en">Compliments to the chef!</div><div class="vcard-fr">Mes compliments au chef !</div><div class="vcard-ph">/ˈkɒmplɪmənts tə ðə ʃɛf/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('I am full, thank you.')"><div class="vcard-play">🔊</div><div class="vcard-en">I'm full, thank you.</div><div class="vcard-fr">J'ai assez mangé, merci.</div><div class="vcard-ph">/aɪm fʊl θæŋk juː/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Could we have a few more minutes?')"><div class="vcard-play">🔊</div><div class="vcard-en">Could we have a few more minutes?</div><div class="vcard-fr">On peut avoir quelques minutes ?</div><div class="vcard-ph">/kʊd wiː hæv ə fjuː mɔːr ˈmɪnɪts/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Is there a vegetarian option?')"><div class="vcard-play">🔊</div><div class="vcard-en">Any vegetarian options?</div><div class="vcard-fr">Il y a des options végétariennes ?</div><div class="vcard-ph">/ˈɛni ˌvɛdʒɪˈtɛəriən ˈɒpʃənz/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Can I see the dessert menu?')"><div class="vcard-play">🔊</div><div class="vcard-en">Can I see the dessert menu?</div><div class="vcard-fr">Je peux voir la carte des desserts ?</div><div class="vcard-ph">/kæn aɪ siː ðə dɪˈzɜːrt ˈmɛnjuː/</div></div>
+   </div>
+  </div>
+  <div class="tab-content" id="td-restaurant">
+   <div class="dlg-scene">📍 <strong>Scène :</strong> Tournoi à Toronto. Tu vas au restaurant avec ton équipe après le match.</div>
+   <div class="dlg-line"><div class="dlg-av av-other">🧑</div><div class="dlg-bubble"><div class="dlg-spk">SERVEUR</div><div class="dlg-en">Good evening! Table for how many?</div><div class="dlg-fr">Bonsoir ! Une table pour combien ?</div></div></div>
+   <div class="dlg-line right"><div class="dlg-av av-player">🏒</div><div class="dlg-bubble"><div class="dlg-spk">TOI</div><div class="dlg-en">Six people, please. And can we have some water while we look at the menu?</div><div class="dlg-fr">Six personnes, SVP. Et on peut avoir de l'eau pendant qu'on regarde la carte ?</div></div></div>
+   <div class="dlg-line"><div class="dlg-av av-other">🧑</div><div class="dlg-bubble"><div class="dlg-spk">SERVEUR</div><div class="dlg-en">Of course! Tonight's special is grilled salmon with roasted vegetables. I highly recommend it.</div><div class="dlg-fr">Bien sûr ! Le plat du jour est saumon grillé aux légumes rôtis. Je le recommande vraiment.</div></div></div>
+   <div class="dlg-line right"><div class="dlg-av av-player">🏒</div><div class="dlg-bubble"><div class="dlg-spk">TOI</div><div class="dlg-en">I'll have the steak, medium rare, with fries on the side. And do you accept cards?</div><div class="dlg-fr">Je prends le steak, entre saignant et à point, avec les frites à part. Et vous acceptez les cartes ?</div></div></div>
+   <div class="dlg-line"><div class="dlg-av av-other">🧑</div><div class="dlg-bubble"><div class="dlg-spk">SERVEUR</div><div class="dlg-en">Absolutely. Can I get you anything else?</div><div class="dlg-fr">Absolument. Je peux vous apporter autre chose ?</div></div></div>
+   <div class="dlg-line right"><div class="dlg-av av-player">🏒</div><div class="dlg-bubble"><div class="dlg-spk">TOI</div><div class="dlg-en">Could we split the bill at the end? We're six players on a budget.</div><div class="dlg-fr">On peut payer séparément à la fin ? On est six joueurs avec un budget.</div></div></div>
+  </div>
+  <div class="tab-content" id="tf-restaurant">
+   <div class="fc-header"><p>Retourne la carte pour voir la traduction</p><span class="fc-progress-text" id="fc-counter-restaurant">1 / 16</span></div>
+   <div class="fc-wrap"><div class="fc" id="fc-restaurant" onclick="flipCard('fc-restaurant')">
+    <div class="fc-face fc-front"><div class="fc-word" id="fc-rw">The bill, please.</div><div class="fc-hint">Clique pour révéler 👆</div></div>
+    <div class="fc-face fc-back"><div class="fc-word fc-word-fr" id="fc-rt">L'addition, SVP.</div><div class="fc-example" id="fc-re">"Excuse me, the bill please — we're in a hurry." → Excusez-moi, l'addition — on est pressés.</div></div>
+   </div></div>
+   <div class="fc-nav"><button class="fc-btn fc-btn-skip" onclick="nextCard('no','restaurant')">✗ À revoir</button><button class="fc-btn fc-btn-ok" onclick="nextCard('yes','restaurant')">✓ Je savais</button></div>
+  </div>
+  <div class="tab-content" id="tq-restaurant">
+   <div class="quiz-q" id="qq-restaurant">🍽️ Le serveur demande "How would you like your steak cooked?" Il te demande :</div>
+   <div class="quiz-opts" id="qo-restaurant"><button class="quiz-opt" onclick="checkAns(this,'wrong','restaurant')">Si tu veux du steak</button><button class="quiz-opt" onclick="checkAns(this,'correct','restaurant')">Comment tu veux ton steak cuit</button><button class="quiz-opt" onclick="checkAns(this,'wrong','restaurant')">Si le steak est prêt</button><button class="quiz-opt" onclick="checkAns(this,'wrong','restaurant')">Combien de steaks</button></div>
+   <div class="quiz-fb" id="qf-restaurant"></div>
+  </div>
+ </div>
+</div>
+
+<!-- ── PHONE CALLS ── -->
+<div class="overlay" id="overlay-phone">
+ <div class="lesson-panel">
+  <div class="lesson-hdr"><h2>📞 Phone Calls</h2><button class="close-btn" onclick="closeLesson()">✕</button></div>
+  <div class="lesson-tabs">
+   <button class="tab-btn active" onclick="st(this,'v','phone')">📚 Vocab</button>
+   <button class="tab-btn" onclick="st(this,'d','phone')">💬 Dialogue</button>
+   <button class="tab-btn" onclick="st(this,'f','phone')">🃏 Flashcards</button>
+   <button class="tab-btn" onclick="st(this,'q','phone')">✅ Quiz</button>
+  </div>
+  <div class="tab-content active" id="tv-phone">
+   <div class="vocab-tip gold-tip">💡 <strong>Astuce :</strong> Le téléphone est l'exercice le plus difficile — pas de visuel, accent natif, débit rapide. Ces formules de secours te sortiront de n'importe quelle situation.</div>
+   <div class="vocab-section-title gold-title">📞 Débuter, gérer &amp; terminer un appel</div>
+   <div class="vocab-grid">
+    <div class="vcard gold-vcard" onclick="speak('Hello, this is Marc.')"><div class="vcard-play">🔊</div><div class="vcard-en">Hello, this is [Name].</div><div class="vcard-fr">Bonjour, c'est [Nom].</div><div class="vcard-ph">/həˈloʊ ðɪs ɪz/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Can I speak to the manager please?')"><div class="vcard-play">🔊</div><div class="vcard-en">Can I speak to...?</div><div class="vcard-fr">Puis-je parler à... ?</div><div class="vcard-ph">/kæn aɪ spiːk tə/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('I am calling about my reservation.')"><div class="vcard-play">🔊</div><div class="vcard-en">I'm calling about...</div><div class="vcard-fr">J'appelle au sujet de...</div><div class="vcard-ph">/aɪm ˈkɔːlɪŋ əˈbaʊt/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('I will call back later.')"><div class="vcard-play">🔊</div><div class="vcard-en">I'll call back later.</div><div class="vcard-fr">Je rappellerai plus tard.</div><div class="vcard-ph">/aɪl kɔːl bæk ˈleɪtər/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Is he available?')"><div class="vcard-play">🔊</div><div class="vcard-en">Is he/she available?</div><div class="vcard-fr">Est-il/elle disponible ?</div><div class="vcard-ph">/ɪz hiː əˈveɪləbəl/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Can I leave a message?')"><div class="vcard-play">🔊</div><div class="vcard-en">Can I leave a message?</div><div class="vcard-fr">Je peux laisser un message ?</div><div class="vcard-ph">/kæn aɪ liːv ə ˈmɛsɪdʒ/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Please hold.')"><div class="vcard-play">🔊</div><div class="vcard-en">Please hold.</div><div class="vcard-fr">Veuillez patienter.</div><div class="vcard-ph">/pliːz hoʊld/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Have a great day!')"><div class="vcard-play">🔊</div><div class="vcard-en">Have a great day!</div><div class="vcard-fr">Bonne journée !</div><div class="vcard-ph">/hæv ə ɡreɪt deɪ/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('I will transfer you now.')"><div class="vcard-play">🔊</div><div class="vcard-en">Let me transfer you.</div><div class="vcard-fr">Je vous transfère.</div><div class="vcard-ph">/lɛt miː ˈtrænsfɜːr juː/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('The line is busy.')"><div class="vcard-play">🔊</div><div class="vcard-en">The line is busy.</div><div class="vcard-fr">La ligne est occupée.</div><div class="vcard-ph">/ðə laɪn ɪz ˈbɪzi/</div></div>
+   </div>
+   <div class="vocab-section-title gold-title">🏨 Réservations — hôtel &amp; patinoire</div>
+   <div class="vocab-grid">
+    <div class="vcard gold-vcard" onclick="speak('I would like to make a reservation.')"><div class="vcard-play">🔊</div><div class="vcard-en">I'd like to make a reservation.</div><div class="vcard-fr">Je voudrais faire une réservation.</div><div class="vcard-ph">/aɪd laɪk tə meɪk ə ˌrɛzərˈveɪʃən/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Do you have availability?')"><div class="vcard-play">🔊</div><div class="vcard-en">Do you have availability?</div><div class="vcard-fr">Avez-vous de la disponibilité ?</div><div class="vcard-ph">/duː juː hæv əˌveɪləˈbɪlɪti/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('We need ice time for two hours.')"><div class="vcard-play">🔊</div><div class="vcard-en">We need ice time.</div><div class="vcard-fr">On a besoin de temps de glace.</div><div class="vcard-ph">/wiː niːd aɪs taɪm/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('What time does the rink open?')"><div class="vcard-play">🔊</div><div class="vcard-en">What time does the rink open?</div><div class="vcard-fr">À quelle heure ouvre la patinoire ?</div><div class="vcard-ph">/wɒt taɪm dʌz ðə rɪŋk ˈoʊpən/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('What is included in the price?')"><div class="vcard-play">🔊</div><div class="vcard-en">What's included in the price?</div><div class="vcard-fr">Qu'est-ce qui est inclus ?</div><div class="vcard-ph">/wɒts ɪnˈkluːdɪd ɪn ðə praɪs/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Can I get a confirmation number?')"><div class="vcard-play">🔊</div><div class="vcard-en">Can I get a confirmation number?</div><div class="vcard-fr">J'ai un numéro de confirmation ?</div><div class="vcard-ph">/kæn aɪ ɡɛt ə ˌkɒnfɜːrˈmeɪʃən ˈnʌmbər/</div></div>
+   </div>
+   <div class="vocab-section-title gold-title">🔁 Phrases de secours — quand tu ne comprends pas</div>
+   <div class="vocab-grid">
+    <div class="vcard gold-vcard" onclick="speak('Could you repeat that, please?')"><div class="vcard-play">🔊</div><div class="vcard-en">Could you repeat that?</div><div class="vcard-fr">Pouvez-vous répéter ?</div><div class="vcard-ph">/kʊd juː rɪˈpiːt ðæt/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Could you speak more slowly?')"><div class="vcard-play">🔊</div><div class="vcard-en">Could you speak more slowly?</div><div class="vcard-fr">Pouvez-vous parler plus lentement ?</div><div class="vcard-ph">/kʊd juː spiːk mɔːr ˈsloʊli/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Sorry, I did not catch that.')"><div class="vcard-play">🔊</div><div class="vcard-en">I didn't catch that.</div><div class="vcard-fr">Je n'ai pas bien entendu.</div><div class="vcard-ph">/aɪ ˈdɪdnt kætʃ ðæt/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Can you spell that for me?')"><div class="vcard-play">🔊</div><div class="vcard-en">Can you spell that?</div><div class="vcard-fr">Pouvez-vous épeler ça ?</div><div class="vcard-ph">/kæn juː spɛl ðæt/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Let me write that down.')"><div class="vcard-play">🔊</div><div class="vcard-en">Let me write that down.</div><div class="vcard-fr">Laissez-moi noter ça.</div><div class="vcard-ph">/lɛt miː raɪt ðæt daʊn/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Could you say that again?')"><div class="vcard-play">🔊</div><div class="vcard-en">Could you say that again?</div><div class="vcard-fr">Pourriez-vous redire ça ?</div><div class="vcard-ph">/kʊd juː seɪ ðæt əˈɡɛn/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('My English is not perfect.')"><div class="vcard-play">🔊</div><div class="vcard-en">My English isn't perfect.</div><div class="vcard-fr">Mon anglais n'est pas parfait.</div><div class="vcard-ph">/maɪ ˈɪŋɡlɪʃ ˈɪznt ˈpɜːrfɪkt/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Could you send me an email with that?')"><div class="vcard-play">🔊</div><div class="vcard-en">Could you email me that?</div><div class="vcard-fr">Pouvez-vous m'envoyer ça par email ?</div><div class="vcard-ph">/kʊd juː ˈiːmeɪl miː ðæt/</div></div>
+   </div>
+  </div>
+  <div class="tab-content" id="td-phone">
+   <div class="dlg-scene">📍 <strong>Scène :</strong> Tournoi à Vancouver. Tu appelles l'hôtel pour réserver 6 chambres pour l'équipe.</div>
+   <div class="dlg-line"><div class="dlg-av av-other">🏨</div><div class="dlg-bubble"><div class="dlg-spk">HÔTEL</div><div class="dlg-en">Good afternoon, Pacific Hotel, how can I help you?</div><div class="dlg-fr">Bonjour, Pacific Hotel, comment puis-je vous aider ?</div></div></div>
+   <div class="dlg-line right"><div class="dlg-av av-player">🏒</div><div class="dlg-bubble"><div class="dlg-spk">TOI</div><div class="dlg-en">Hello, this is Marc. I'd like to make a reservation for six rooms, from Friday to Sunday.</div><div class="dlg-fr">Bonjour, c'est Marc. Je voudrais réserver six chambres du vendredi au dimanche.</div></div></div>
+   <div class="dlg-line"><div class="dlg-av av-other">🏨</div><div class="dlg-bubble"><div class="dlg-spk">HÔTEL</div><div class="dlg-en">Of course. Do you have a preference — single beds or double beds?</div><div class="dlg-fr">Bien sûr. Vous préférez des lits simples ou doubles ?</div></div></div>
+   <div class="dlg-line right"><div class="dlg-av av-player">🏒</div><div class="dlg-bubble"><div class="dlg-spk">TOI</div><div class="dlg-en">Sorry, I didn't catch that — could you speak more slowly, please?</div><div class="dlg-fr">Désolé, je n'ai pas bien entendu — pourriez-vous parler plus lentement ?</div></div></div>
+   <div class="dlg-line"><div class="dlg-av av-other">🏨</div><div class="dlg-bubble"><div class="dlg-spk">HÔTEL</div><div class="dlg-en">Of course! Single beds or double beds?</div><div class="dlg-fr">Bien sûr ! Lits simples ou doubles ?</div></div></div>
+   <div class="dlg-line right"><div class="dlg-av av-player">🏒</div><div class="dlg-bubble"><div class="dlg-spk">TOI</div><div class="dlg-en">Double beds please. And can I get a confirmation number? Let me write that down.</div><div class="dlg-fr">Lits doubles SVP. Et j'aurai un numéro de confirmation ? Laissez-moi noter ça.</div></div></div>
+  </div>
+  <div class="tab-content" id="tf-phone">
+   <div class="fc-header"><p>Retourne la carte pour voir la traduction</p><span class="fc-progress-text" id="fc-counter-phone">1 / 16</span></div>
+   <div class="fc-wrap"><div class="fc" id="fc-phone" onclick="flipCard('fc-phone')">
+    <div class="fc-face fc-front"><div class="fc-word" id="fc-phw">I didn't catch that.</div><div class="fc-hint">Clique pour révéler 👆</div></div>
+    <div class="fc-face fc-back"><div class="fc-word fc-word-fr" id="fc-pht">Je n'ai pas bien entendu.</div><div class="fc-example" id="fc-phe">"Sorry, I didn't catch that — could you repeat?" → Désolé, je n'ai pas entendu.</div></div>
+   </div></div>
+   <div class="fc-nav"><button class="fc-btn fc-btn-skip" onclick="nextCard('no','phone')">✗ À revoir</button><button class="fc-btn fc-btn-ok" onclick="nextCard('yes','phone')">✓ Je savais</button></div>
+  </div>
+  <div class="tab-content" id="tq-phone">
+   <div class="quiz-q" id="qq-phone">📞 L'anglophone parle trop vite et tu ne comprends pas. Tu lui dis :</div>
+   <div class="quiz-opts" id="qo-phone"><button class="quiz-opt" onclick="checkAns(this,'wrong','phone')">Stop talking!</button><button class="quiz-opt" onclick="checkAns(this,'wrong','phone')">I don't understand English.</button><button class="quiz-opt" onclick="checkAns(this,'correct','phone')">Could you speak more slowly, please?</button><button class="quiz-opt" onclick="checkAns(this,'wrong','phone')">Can you write it?</button></div>
+   <div class="quiz-fb" id="qf-phone"></div>
+  </div>
+ </div>
+</div>
+
+<!-- ── TRAVEL & AIRPORT ── -->
+<div class="overlay" id="overlay-travel">
+ <div class="lesson-panel">
+  <div class="lesson-hdr"><h2>✈️ Travel &amp; Airport</h2><button class="close-btn" onclick="closeLesson()">✕</button></div>
+  <div class="lesson-tabs">
+   <button class="tab-btn active" onclick="st(this,'v','travel')">📚 Vocab</button>
+   <button class="tab-btn" onclick="st(this,'d','travel')">💬 Dialogue</button>
+   <button class="tab-btn" onclick="st(this,'f','travel')">🃏 Flashcards</button>
+   <button class="tab-btn" onclick="st(this,'q','travel')">✅ Quiz</button>
+  </div>
+  <div class="tab-content active" id="tv-travel">
+   <div class="vocab-tip gold-tip">💡 <strong>Astuce :</strong> Pour les tournois à l'étranger, maîtriser ce vocabulaire te rend autonome et évite le stress. Ces mots sont utilisés dans tous les aéroports anglophones du monde.</div>
+   <div class="vocab-section-title gold-title">✈️ Aéroport — du départ à l'arrivée</div>
+   <div class="vocab-grid">
+    <div class="vcard gold-vcard" onclick="speak('Where is the check-in desk?')"><div class="vcard-play">🔊</div><div class="vcard-en">Where is check-in?</div><div class="vcard-fr">Où est l'enregistrement ?</div><div class="vcard-ph">/wɛər ɪz tʃɛk ɪn/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('I have a connecting flight.')"><div class="vcard-play">🔊</div><div class="vcard-en">I have a connecting flight.</div><div class="vcard-fr">J'ai une correspondance.</div><div class="vcard-ph">/aɪ hæv ə kəˈnɛktɪŋ flaɪt/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('My bag is overweight.')"><div class="vcard-play">🔊</div><div class="vcard-en">My bag is overweight.</div><div class="vcard-fr">Mon bagage est en surpoids.</div><div class="vcard-ph">/maɪ bæɡ ɪz ˈoʊvərweɪt/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Where is gate B12?')"><div class="vcard-play">🔊</div><div class="vcard-en">Where is gate B12?</div><div class="vcard-fr">Où est la porte B12 ?</div><div class="vcard-ph">/wɛər ɪz ɡeɪt biː twɛlv/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Is this flight on time?')"><div class="vcard-play">🔊</div><div class="vcard-en">Is this flight on time?</div><div class="vcard-fr">Ce vol est-il à l'heure ?</div><div class="vcard-ph">/ɪz ðɪs flaɪt ɒn taɪm/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Window seat or aisle seat?')"><div class="vcard-play">🔊</div><div class="vcard-en">Window or aisle seat?</div><div class="vcard-fr">Hublot ou couloir ?</div><div class="vcard-ph">/ˈwɪndoʊ ɔːr aɪl siːt/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('My luggage is lost.')"><div class="vcard-play">🔊</div><div class="vcard-en">My luggage is lost.</div><div class="vcard-fr">Mon bagage est perdu.</div><div class="vcard-ph">/maɪ ˈlʌɡɪdʒ ɪz lɒst/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Do I need to declare anything?')"><div class="vcard-play">🔊</div><div class="vcard-en">Do I need to declare anything?</div><div class="vcard-fr">Je dois déclarer quelque chose ?</div><div class="vcard-ph">/duː aɪ niːd tə dɪˈklɛər ˈɛnɪθɪŋ/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('I missed my flight.')"><div class="vcard-play">🔊</div><div class="vcard-en">I missed my flight!</div><div class="vcard-fr">J'ai raté mon vol !</div><div class="vcard-ph">/aɪ mɪst maɪ flaɪt/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Can you rebook me on the next flight?')"><div class="vcard-play">🔊</div><div class="vcard-en">Can you rebook me?</div><div class="vcard-fr">Pouvez-vous me rebooker ?</div><div class="vcard-ph">/kæn juː riːˈbʊk miː/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('How much is the excess baggage fee?')"><div class="vcard-play">🔊</div><div class="vcard-en">What's the excess baggage fee?</div><div class="vcard-fr">Quel est le supplément bagage ?</div><div class="vcard-ph">/wɒts ðə ɪkˈsɛs ˈbæɡɪdʒ fiː/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Is there a lounge I can use?')"><div class="vcard-play">🔊</div><div class="vcard-en">Is there a lounge I can use?</div><div class="vcard-fr">Il y a un salon que je peux utiliser ?</div><div class="vcard-ph">/ɪz ðɛər ə laʊndʒ aɪ kæn juːz/</div></div>
+   </div>
+   <div class="vocab-section-title gold-title">🛃 Douane &amp; immigration</div>
+   <div class="vocab-grid">
+    <div class="vcard gold-vcard" onclick="speak('What is the purpose of your visit?')"><div class="vcard-play">🔊</div><div class="vcard-en">Purpose of your visit?</div><div class="vcard-fr">Objet de votre visite ?</div><div class="vcard-ph">/ˈpɜːrpəs əv jɔːr ˈvɪzɪt/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('I am here for a hockey tournament.')"><div class="vcard-play">🔊</div><div class="vcard-en">I'm here for a hockey tournament.</div><div class="vcard-fr">Je suis ici pour un tournoi de hockey.</div><div class="vcard-ph">/aɪm hɪər fɔːr ə ˈhɒki ˈtʊənəmənt/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('I have nothing to declare.')"><div class="vcard-play">🔊</div><div class="vcard-en">I have nothing to declare.</div><div class="vcard-fr">Je n'ai rien à déclarer.</div><div class="vcard-ph">/aɪ hæv ˈnʌθɪŋ tə dɪˈklɛər/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Just hockey equipment in my bag.')"><div class="vcard-play">🔊</div><div class="vcard-en">Just hockey equipment in my bag.</div><div class="vcard-fr">Juste de l'équipement de hockey dans mon sac.</div><div class="vcard-ph">/dʒʌst ˈhɒki ɪˈkwɪpmənt ɪn maɪ bæɡ/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('I will be staying for three days.')"><div class="vcard-play">🔊</div><div class="vcard-en">I'll be staying for three days.</div><div class="vcard-fr">Je resterai trois jours.</div><div class="vcard-ph">/aɪl biː ˈsteɪɪŋ fɔːr θriː deɪz/</div></div>
+   </div>
+   <div class="vocab-section-title gold-title">🏨 À l'hôtel</div>
+   <div class="vocab-grid">
+    <div class="vcard gold-vcard" onclick="speak('Reservation under Dupont.')"><div class="vcard-play">🔊</div><div class="vcard-en">Reservation under [Name].</div><div class="vcard-fr">Réservation au nom de [Nom].</div><div class="vcard-ph">/ˌrɛzərˈveɪʃən ˈʌndər/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('What time is check-out?')"><div class="vcard-play">🔊</div><div class="vcard-en">What time is check-out?</div><div class="vcard-fr">À quelle heure est le départ ?</div><div class="vcard-ph">/wɒt taɪm ɪz tʃɛk aʊt/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Can I have a wake-up call at 6am?')"><div class="vcard-play">🔊</div><div class="vcard-en">Can I get a wake-up call?</div><div class="vcard-fr">Pouvez-vous me réveiller à heure fixe ?</div><div class="vcard-ph">/kæn aɪ ɡɛt ə weɪk ʌp kɔːl/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('The WiFi is not working.')"><div class="vcard-play">🔊</div><div class="vcard-en">The WiFi isn't working.</div><div class="vcard-fr">Le WiFi ne fonctionne pas.</div><div class="vcard-ph">/ðə waɪfaɪ ˈɪznt ˈwɜːrkɪŋ/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Can I have extra towels please?')"><div class="vcard-play">🔊</div><div class="vcard-en">Can I have extra towels?</div><div class="vcard-fr">Je peux avoir des serviettes sup. ?</div><div class="vcard-ph">/kæn aɪ hæv ˈɛkstrə ˈtaʊəlz/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Is breakfast included?')"><div class="vcard-play">🔊</div><div class="vcard-en">Is breakfast included?</div><div class="vcard-fr">Le petit-déjeuner est inclus ?</div><div class="vcard-ph">/ɪz ˈbrɛkfəst ɪnˈkluːdɪd/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('The room is too noisy.')"><div class="vcard-play">🔊</div><div class="vcard-en">The room is too noisy.</div><div class="vcard-fr">La chambre est trop bruyante.</div><div class="vcard-ph">/ðə ruːm ɪz tuː ˈnɔɪzi/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Can I extend my stay?')"><div class="vcard-play">🔊</div><div class="vcard-en">Can I extend my stay?</div><div class="vcard-fr">Je peux prolonger mon séjour ?</div><div class="vcard-ph">/kæn aɪ ɪkˈstɛnd maɪ steɪ/</div></div>
+   </div>
+   <div class="vocab-section-title gold-title">🚕 Transport &amp; déplacements</div>
+   <div class="vocab-grid">
+    <div class="vcard gold-vcard" onclick="speak('Take me to this address please.')"><div class="vcard-play">🔊</div><div class="vcard-en">Take me to this address.</div><div class="vcard-fr">Emmenez-moi à cette adresse.</div><div class="vcard-ph">/teɪk miː tə ðɪs ˈædrɛs/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('How long does it take to get there?')"><div class="vcard-play">🔊</div><div class="vcard-en">How long to get there?</div><div class="vcard-fr">Combien de temps pour y aller ?</div><div class="vcard-ph">/haʊ lɒŋ tə ɡɛt ðɛər/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Can you drop me off here?')"><div class="vcard-play">🔊</div><div class="vcard-en">Can you drop me off here?</div><div class="vcard-fr">Vous pouvez me déposer ici ?</div><div class="vcard-ph">/kæn juː drɒp miː ɒf hɪər/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('Where is the nearest subway station?')"><div class="vcard-play">🔊</div><div class="vcard-en">Nearest subway station?</div><div class="vcard-fr">Métro le plus proche ?</div><div class="vcard-ph">/ˈnɪərɪst ˈsʌbweɪ ˈsteɪʃən/</div></div>
+    <div class="vcard gold-vcard" onclick="speak('I need a taxi to the arena.')"><div class="vcard-play">🔊</div><div class="vcard-en">I need a taxi to the arena.</div><div class="vcard-fr">J'ai besoin d'un taxi pour l'aréna.</div><div class="vcard-ph">/aɪ niːd ə ˈtæksi tə ðə əˈriːnə/</div></div>
+   </div>
+  </div>
+  <div class="tab-content" id="td-travel">
+   <div class="dlg-scene">📍 <strong>Scène :</strong> Tu arrives à Toronto pour un tournoi. Contrôle des passeports.</div>
+   <div class="dlg-line"><div class="dlg-av av-other">🛃</div><div class="dlg-bubble"><div class="dlg-spk">AGENT DOUANIER</div><div class="dlg-en">Passport please. What's the purpose of your visit?</div><div class="dlg-fr">Passeport SVP. Quel est l'objet de votre visite ?</div></div></div>
+   <div class="dlg-line right"><div class="dlg-av av-player">🏒</div><div class="dlg-bubble"><div class="dlg-spk">TOI</div><div class="dlg-en">I'm here for a hockey tournament. I'll be staying for three days.</div><div class="dlg-fr">Je suis ici pour un tournoi de hockey. Je resterai trois jours.</div></div></div>
+   <div class="dlg-line"><div class="dlg-av av-other">🛃</div><div class="dlg-bubble"><div class="dlg-spk">AGENT</div><div class="dlg-en">Do you have anything to declare? Any food, alcohol, or more than $10,000 in cash?</div><div class="dlg-fr">Avez-vous quelque chose à déclarer ? Nourriture, alcool, ou plus de 10 000 $ ?</div></div></div>
+   <div class="dlg-line right"><div class="dlg-av av-player">🏒</div><div class="dlg-bubble"><div class="dlg-spk">TOI</div><div class="dlg-en">I have nothing to declare. Just hockey equipment in my bag.</div><div class="dlg-fr">Je n'ai rien à déclarer. Juste de l'équipement de hockey dans mon sac.</div></div></div>
+   <div class="dlg-line"><div class="dlg-av av-other">🛃</div><div class="dlg-bubble"><div class="dlg-spk">AGENT</div><div class="dlg-en">Enjoy your tournament! Welcome to Canada.</div><div class="dlg-fr">Profitez bien du tournoi ! Bienvenue au Canada.</div></div></div>
+  </div>
+  <div class="tab-content" id="tf-travel">
+   <div class="fc-header"><p>Retourne la carte pour voir la traduction</p><span class="fc-progress-text" id="fc-counter-travel">1 / 16</span></div>
+   <div class="fc-wrap"><div class="fc" id="fc-travel" onclick="flipCard('fc-travel')">
+    <div class="fc-face fc-front"><div class="fc-word" id="fc-tw">I have a connecting flight.</div><div class="fc-hint">Clique pour révéler 👆</div></div>
+    <div class="fc-face fc-back"><div class="fc-word fc-word-fr" id="fc-tt">J'ai une correspondance.</div><div class="fc-example" id="fc-te">"I have a connecting flight in 45 minutes — I need to hurry!" → J'ai une correspondance dans 45 min !</div></div>
+   </div></div>
+   <div class="fc-nav"><button class="fc-btn fc-btn-skip" onclick="nextCard('no','travel')">✗ À revoir</button><button class="fc-btn fc-btn-ok" onclick="nextCard('yes','travel')">✓ Je savais</button></div>
+  </div>
+  <div class="tab-content" id="tq-travel">
+   <div class="quiz-q" id="qq-travel">✈️ L'agent te demande "What's the purpose of your visit?" Il te demande :</div>
+   <div class="quiz-opts" id="qo-travel"><button class="quiz-opt" onclick="checkAns(this,'wrong','travel')">Ta durée de séjour</button><button class="quiz-opt" onclick="checkAns(this,'correct','travel')">L'objet / la raison de ta visite</button><button class="quiz-opt" onclick="checkAns(this,'wrong','travel')">Ton adresse à l'hôtel</button><button class="quiz-opt" onclick="checkAns(this,'wrong','travel')">Ton numéro de passeport</button></div>
+   <div class="quiz-fb" id="qf-travel"></div>
+  </div>
+ </div>
+</div>
+
+<!-- ══ JAVASCRIPT ══ -->
+<script>
+// ── OPEN / CLOSE ──
+function openLesson(id){
+  document.getElementById('overlay-'+id)?.classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeLesson(){
+  document.querySelectorAll('.overlay.active').forEach(o=>o.classList.remove('active'));
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.overlay').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o)closeLesson();});
+});
+
+// ── TABS ── (ids: tv- td- tf- tq-)
+function st(btn,type,lesson){
+  const panel=btn.closest('.lesson-panel');
+  panel.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  panel.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  const map={v:'tv',d:'td',f:'tf',q:'tq'};
+  document.getElementById(map[type]+'-'+lesson)?.classList.add('active');
+}
+
+// ── SPEECH ──
+function speak(text){
+  if(!('speechSynthesis' in window))return;
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';u.rate=0.82;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+// ── FLASHCARD DATA ──
+const CARDS={
+  hockey1:[
+    {en:'Man on!',fr:'Adversaire derrière toi !',ex:'"Man on! Don\'t turn around!" → Adversaire derrière toi !'},
+    {en:'Time!',fr:'T\'as le temps !',ex:'"Time! Nobody on you, keep the puck." → T\'as le temps !'},
+    {en:'Heads up!',fr:'Attention / Lève la tête !',ex:'"Heads up! Number 9 is charging." → Attention, le 9 arrive !'},
+    {en:'Clear it!',fr:'Dégage la rondelle !',ex:'"Clear it out of the zone!" → Dégage hors de la zone !'},
+    {en:'Forecheck',fr:'Avant-pressing offensif',ex:'"Hard forecheck — crash those corners!" → Avant-pressing — attaquez les coins !'},
+    {en:'I\'m open!',fr:'Je suis libre !',ex:'"Pass it here, I\'m open!" → Passe ici, je suis libre !'},
+    {en:'Screen the goalie!',fr:'Cache le gardien !',ex:'"Get in front and screen the goalie!" → Place-toi devant le gardien !'},
+    {en:'Hold the blue line!',fr:'Tiens la ligne bleue !',ex:'"Hold the blue line — don\'t let them out!" → Tiens la ligne bleue !'},
+    {en:'Crash the net!',fr:'Fonce sur le filet !',ex:'"Crash the net on every shot!" → Fonce au filet à chaque tir !'},
+    {en:'Dump and chase',fr:'Envoie et poursuis',ex:'"Going dump and chase in the third." → On joue envoie-et-poursuis.'},
+    {en:'Breakaway',fr:'Échappée',ex:'"Number 9 has a breakaway — get back!" → Échappée — revenez !'},
+    {en:'Slap shot',fr:'Tir frappé',ex:'"Wind up for the slap shot from the point!" → Tir frappé depuis la ligne bleue !'},
+    {en:'Five hole',fr:'Entre les jambières du gardien',ex:'"Go five hole — he always leaves it open." → Entre ses jambes — il laisse toujours passer.'},
+    {en:'Top shelf',fr:'Sous la barre transversale',ex:'"Top shelf, where mama hides the cookies!" → Sous la barre — c\'est l\'expression classique !'},
+    {en:'Hat trick',fr:'3 buts dans le même match',ex:'"He scored a hat trick — hats are flying!" → Hat trick — les casquettes volent !'},
+    {en:'Face-off',fr:'Mise au jeu',ex:'"Win this face-off and we score!" → On gagne cette mise au jeu et on marque !'},
+    {en:'Icing',fr:'Dégagement refusé',ex:'"No icing — they face-off in our zone." → Pas de dégagement — mise au jeu dans notre zone.'},
+    {en:'Backcheck',fr:'Revenir défendre en vitesse',ex:'"Backcheck hard after every turnover!" → Revenez vite après chaque perte !'},
+    {en:'Pinch!',fr:'Monte défenseur !',ex:'"Pinch! We have possession — go to the net!" → Monte ! On a la rondelle — va au filet !'},
+    {en:'Drop it!',fr:'Laisse-la derrière toi !',ex:'"Drop it! Backdoor player is wide open." → Laisse-la — le joueur côté opposé est libre !'}
+  ],
+  positions:[
+    {en:'Center',fr:'Centre',ex:'"You\'re playing center — win your face-offs." → Tu joues centre — gagne tes mises au jeu.'},
+    {en:'Left wing',fr:'Ailier gauche',ex:'"Jake is on the left wing tonight." → Jake est à l\'ailier gauche ce soir.'},
+    {en:'Defenseman',fr:'Défenseur',ex:'"Our defensemen need to hold that blue line." → Nos défenseurs doivent tenir la ligne bleue.'},
+    {en:'Goalie',fr:'Gardien de but',ex:'"Great save by our goalie — unbelievable!" → Super arrêt de notre gardien !'},
+    {en:'Sniper',fr:'Buteur précis et redoutable',ex:'"He\'s a natural sniper — top shelf every time." → Buteur naturel — sous la barre à chaque fois.'},
+    {en:'Playmaker',fr:'Créateur de jeu / passeur',ex:'"He\'s a playmaker — 3 assists tonight." → Créateur de jeu — 3 passes ce soir.'},
+    {en:'The slot',fr:'Couloir de tir',ex:'"Get to the slot — most goals come from there." → Va dans le couloir — c\'est là que les buts se marquent.'},
+    {en:'The crease',fr:'Demi-cercle du gardien',ex:'"Stay out of the crease — it\'ll cancel the goal." → Hors du demi-cercle — ça annulerait le but.'},
+    {en:'The boards',fr:'Les bandes',ex:'"Use the boards to get it out of the zone." → Utilise les bandes pour sortir de la zone.'},
+    {en:'The point',fr:'Ligne bleue en attaque',ex:'"Pass it to the point for the one-timer!" → Passe à la ligne bleue pour le tir direct !'},
+    {en:'The crossbar',fr:'La barre transversale',ex:'"He rang it off the crossbar — so close!" → Il a frappé la barre — si proche !'},
+    {en:'Penalty box',fr:'La prison / banc des pénalités',ex:'"Two minutes in the penalty box — hooking." → Deux minutes en prison pour crosse.'},
+    {en:'Face-off circle',fr:'Cercle de mise au jeu',ex:'"Win the draw in the offensive face-off circle." → Gagne la mise au jeu dans le cercle offensif.'},
+    {en:'Neutral zone',fr:'Zone neutre',ex:'"Don\'t get caught in the neutral zone trap." → Ne te fais pas piéger par la trappe en zone neutre.'},
+    {en:'Captain',fr:'Capitaine (porte le "C")',ex:'"The captain talks to the referee — nobody else." → Le capitaine parle à l\'arbitre — personne d\'autre.'},
+    {en:'Scratch',fr:'Joueur retiré de l\'alignement',ex:'"He\'s a scratch tonight — minor injury." → Il est scratché ce soir — petite blessure.'},
+    {en:'The glass',fr:'La vitre',ex:'"He slammed into the glass hard — amazing battle." → Il a percuté la vitre fort — super bagarre pour la rondelle.'},
+    {en:'Grinder',fr:'Joueur combatif / de travail',ex:'"He\'s a grinder — wins every battle in the corners." → Joueur combatif — gagne chaque bataille dans les coins.'}
+  ],
+  locker:[
+    {en:'Let\'s go boys!',fr:'Allez les gars !',ex:'"Let\'s go boys, one more period, dig deep!" → Allez, encore un tiers !'},
+    {en:'Shake it off!',fr:'Secoue-toi / Oublie ça !',ex:'"Shake it off — next shift is yours." → Secoue-toi — la prochaine est à toi.'},
+    {en:'We\'ve got this!',fr:'On va y arriver !',ex:'"Two minutes left — we\'ve got this!" → Deux minutes — on va y arriver !'},
+    {en:'Dig deep!',fr:'Puise dans tes ressources !',ex:'"Third period, dig deep — leave it all out there." → 3e tiers, puise dans tes ressources — donne tout.'},
+    {en:'That was a beauty!',fr:'C\'était magnifique !',ex:'"That pass was a beauty — pure tape to tape." → Cette passe était magnifique — parfaite.'},
+    {en:'You lit the lamp!',fr:'T\'as allumé la lumière !',ex:'"You lit the lamp twice tonight — incredible!" → T\'as allumé la lumière deux fois — incroyable !'},
+    {en:'What a pass!',fr:'Quelle passe !',ex:'"What a pass! I didn\'t even see it coming." → Quelle passe ! Je ne l\'ai même pas vue venir.'},
+    {en:'Great save!',fr:'Super arrêt !',ex:'"Great save! You kept us in the game." → Super arrêt ! Tu nous as maintenus dans le match.'},
+    {en:'Push through!',fr:'Accroche-toi / Pousse !',ex:'"Push through this period — we\'re almost there." → Accroche-toi — on y est presque.'},
+    {en:'Stay focused!',fr:'Reste concentré !',ex:'"Stay focused — no stupid penalties now." → Reste concentré — pas de pénalités stupides.'},
+    {en:'That was elite!',fr:'C\'était au top !',ex:'"That move was elite — nobody saw it coming." → Ce geste était élite — personne n\'a vu venir.'},
+    {en:'We\'ll get them next time.',fr:'On les aura la prochaine fois.',ex:'"Heads up — we\'ll get them next time." → Relevez la tête — on les aura.'},
+    {en:'Good job!',fr:'Bien joué !',ex:'"Good job on the forecheck — great pressure." → Bien joué sur l\'avant-pressing.'},
+    {en:'Video review tomorrow.',fr:'Revue vidéo demain.',ex:'"Video review tomorrow at 9. Get some rest." → Revue vidéo demain à 9h. Reposez-vous.'},
+    {en:'Tape your stick better.',fr:'Tape mieux ton bâton.',ex:'"Tape your stick better — you\'re losing passes." → Tape mieux ton bâton — tu rates des passes.'},
+    {en:'Who\'s buying drinks?',fr:'Qui paie les verres ?',ex:'"We won! Who\'s buying drinks after?" → On a gagné ! Qui paie les verres ?'},
+    {en:'I played a terrible game.',fr:'J\'ai fait un match nul.',ex:'"I played a terrible game — need to be better." → Match nul de ma part — je dois faire mieux.'},
+    {en:'Ready for warm-up?',fr:'Prêt pour l\'échauffement ?',ex:'"Ready for warm-up? We\'re on the ice in 10." → Prêt ? On est sur la glace dans 10 minutes.'}
+  ],
+  gamesit:[
+    {en:'Power play',fr:'Supériorité numérique',ex:'"Power play! Set up the umbrella — move it fast." → Supériorité ! Formation parapluie — faites circuler.'},
+    {en:'Penalty kill',fr:'Infériorité numérique',ex:'"Penalty kill boys — box it up, protect the middle." → PK — formation carré, protège le centre.'},
+    {en:'Box it up!',fr:'Formation en carré !',ex:'"Box it up! Don\'t let them get the one-timer." → Carré ! Empêche le tir direct.'},
+    {en:'Set up the umbrella!',fr:'Formation parapluie !',ex:'"Umbrella! Spread the D — move the puck." → Parapluie ! Ecartez et faites circuler.'},
+    {en:'One-timer!',fr:'Tir direct sans contrôle',ex:'"Pass to the point for the one-timer!" → Passe à la ligne bleue pour le tir direct !'},
+    {en:'Sudden death',fr:'Mort subite',ex:'"Sudden death overtime — first goal wins!" → Mort subite — le premier but gagne !'},
+    {en:'Shootout',fr:'Tirs au but',ex:'"It\'s a shootout — who\'s taking the first shot?" → Tirs au but — qui tire en premier ?'},
+    {en:'Go top shelf!',fr:'Vise sous la barre !',ex:'"Go top shelf, glove side — he always cheats." → Vise sous la barre côté gant — il triche toujours là.'},
+    {en:'Deke him out!',fr:'Feinte-le !',ex:'"Deke him out — you\'ve got the speed." → Feinte-le — t\'as la vitesse.'},
+    {en:'Bury it!',fr:'Mets-la dedans !',ex:'"Bury it this time — no excuses." → Mets-la dedans cette fois — pas d\'excuses.'},
+    {en:'Short-handed goal!',fr:'But en infériorité numérique !',ex:'"Short-handed goal! Incredible — they go up 2-1!" → But en infériorité — incroyable !'},
+    {en:'Block the shot!',fr:'Bloque le tir !',ex:'"Block the shot — get your body in front!" → Bloque le tir — mets-toi devant !'},
+    {en:'Hang on!',fr:'Tiens bon !',ex:'"30 seconds, hang on! We\'re almost there." → 30 secondes, tiens bon ! On y est presque.'},
+    {en:'Game 7 mentality!',fr:'Mentalité de match décisif !',ex:'"Game 7 mentality boys — leave it all out there!" → Mentalité match 7 — donnez tout sur la glace !'},
+    {en:'Stay disciplined!',fr:'Reste discipliné !',ex:'"Stay disciplined — no stupid penalties in overtime." → Reste discipliné — pas de pénalités en prolongation.'},
+    {en:'Overtime!',fr:'Prolongation !',ex:'"We\'re going to overtime — sudden death, boys!" → On va en prolongation — mort subite !'}
+  ],
+  restaurant:[
+    {en:'The bill, please.',fr:'L\'addition, SVP.',ex:'"Excuse me, the bill please — we\'re in a hurry." → Excusez-moi, l\'addition — on est pressés.'},
+    {en:'I\'d like...',fr:'Je voudrais...',ex:'"I\'d like the steak, medium rare, please." → Je voudrais le steak, entre saignant et à point.'},
+    {en:'What do you recommend?',fr:'Qu\'est-ce que vous conseillez ?',ex:'"What do you recommend tonight?" → Qu\'est-ce que vous conseillez ce soir ?'},
+    {en:'Can we split the bill?',fr:'On peut payer séparément ?',ex:'"Can we split the bill between six?" → On peut diviser l\'addition par six ?'},
+    {en:'Medium rare, please.',fr:'Entre saignant et à point.',ex:'"I\'ll have the steak, medium rare." → Je prends le steak, entre saignant et à point.'},
+    {en:'On the side, please.',fr:'À part, SVP.',ex:'"Can I have the dressing on the side?" → La vinaigrette à part, SVP.'},
+    {en:'Keep the change.',fr:'Gardez la monnaie.',ex:'"Here\'s 50 — keep the change." → Voilà 50 — gardez la monnaie.'},
+    {en:'I\'m allergic to nuts.',fr:'Je suis allergique aux noix.',ex:'"I\'m allergic to peanuts — is that in the sauce?" → Je suis allergique aux cacahouètes — c\'est dans la sauce ?'},
+    {en:'Is service included?',fr:'Le service est compris ?',ex:'"Is a tip included in the bill?" → Le pourboire est compris dans l\'addition ?'},
+    {en:'It was delicious!',fr:'C\'était délicieux !',ex:'"Compliments to the chef — it was delicious!" → Mes compliments au chef — c\'était délicieux !'},
+    {en:'Excuse me!',fr:'Excusez-moi ! (serveur)',ex:'"Excuse me, could we have some more water?" → Excusez-moi, on pourrait avoir de l\'eau ?'},
+    {en:'What\'s the special today?',fr:'Quel est le plat du jour ?',ex:'"What\'s the special? The salmon sounds good." → Le plat du jour ? Le saumon a l\'air bien.'},
+    {en:'Can I see the dessert menu?',fr:'Je peux voir la carte des desserts ?',ex:'"Can I see the dessert menu? I need something sweet." → La carte des desserts SVP — j\'ai besoin de sucre.'},
+    {en:'No dairy, please.',fr:'Sans produits laitiers, SVP.',ex:'"No dairy on the pasta — lactose intolerant." → Sans laitier sur les pâtes — intolérant au lactose.'},
+    {en:'I\'m full, thank you.',fr:'J\'ai assez mangé, merci.',ex:'"I\'m full, thank you — it was excellent." → J\'ai bien mangé merci — c\'était excellent.'},
+    {en:'Can I get a doggy bag?',fr:'Je peux emporter les restes ?',ex:'"Can I get a doggy bag? The steak was huge." → Je peux emporter les restes ? Le steak était énorme.'}
+  ],
+  phone:[
+    {en:'Hello, this is [Name].',fr:'Bonjour, c\'est [Nom].',ex:'"Hello, this is Marc calling from room 204." → Bonjour, c\'est Marc de la chambre 204.'},
+    {en:'I\'m calling about...',fr:'J\'appelle au sujet de...',ex:'"I\'m calling about my reservation." → J\'appelle au sujet de ma réservation.'},
+    {en:'I didn\'t catch that.',fr:'Je n\'ai pas bien entendu.',ex:'"Sorry, I didn\'t catch that — could you repeat?" → Je n\'ai pas entendu — vous pouvez répéter ?'},
+    {en:'Could you speak more slowly?',fr:'Pouvez-vous parler plus lentement ?',ex:'"Could you speak more slowly, please?" → Pourriez-vous parler plus lentement, SVP ?'},
+    {en:'Could you repeat that?',fr:'Pouvez-vous répéter ?',ex:'"Sorry — could you repeat the check-out time?" → Désolé — l\'heure de départ, vous pouvez répéter ?'},
+    {en:'Can you spell that?',fr:'Pouvez-vous épeler ça ?',ex:'"Can you spell the street name for me?" → Vous pouvez épeler le nom de la rue ?'},
+    {en:'I\'d like to make a reservation.',fr:'Je voudrais faire une réservation.',ex:'"Hi, I\'d like to make a reservation for 6 rooms." → Bonjour, je voudrais réserver 6 chambres.'},
+    {en:'We need ice time.',fr:'On a besoin de temps de glace.',ex:'"We need ice time for Saturday morning." → On a besoin de glace samedi matin.'},
+    {en:'Can I get a confirmation number?',fr:'J\'aurai un numéro de confirmation ?',ex:'"Can I get a confirmation number for my booking?" → J\'ai un numéro de confirmation pour ma résa ?'},
+    {en:'I\'ll call back later.',fr:'Je rappellerai plus tard.',ex:'"He\'s not available — I\'ll call back later." → Il n\'est pas disponible — je rappellerai.'},
+    {en:'Let me write that down.',fr:'Laissez-moi noter ça.',ex:'"Hold on, let me write that down." → Attendez, laissez-moi noter ça.'},
+    {en:'Could you email me that?',fr:'Pouvez-vous m\'envoyer ça par email ?',ex:'"Could you email me the confirmation?" → Pouvez-vous m\'envoyer la confirmation par email ?'},
+    {en:'The line is busy.',fr:'La ligne est occupée.',ex:'"I tried to call but the line was busy." → J\'ai essayé d\'appeler mais c\'était occupé.'},
+    {en:'Is he available?',fr:'Est-il disponible ?',ex:'"Is the manager available? I need to speak to him." → Le gérant est disponible ? J\'ai besoin de lui parler.'},
+    {en:'My English isn\'t perfect.',fr:'Mon anglais n\'est pas parfait.',ex:'"My English isn\'t perfect — please bear with me." → Mon anglais n\'est pas parfait — soyez patient avec moi.'},
+    {en:'Have a great day!',fr:'Bonne journée !',ex:'"Thank you so much — have a great day!" → Merci beaucoup — bonne journée !'}
+  ],
+  travel:[
+    {en:'I have a connecting flight.',fr:'J\'ai une correspondance.',ex:'"I have a connecting flight in 45 minutes — where is gate B12?" → Correspondance dans 45 min — où est la porte B12 ?'},
+    {en:'Where is check-in?',fr:'Où est l\'enregistrement ?',ex:'"Excuse me, where is the Air Canada check-in?" → Excusez-moi, où est l\'enregistrement Air Canada ?'},
+    {en:'My bag is overweight.',fr:'Mon bagage est en surpoids.',ex:'"My bag is overweight by 3 kilos." → Mon bagage est en surpoids de 3 kilos.'},
+    {en:'Is this flight on time?',fr:'Ce vol est-il à l\'heure ?',ex:'"Is the flight to Toronto on time?" → Le vol pour Toronto est-il à l\'heure ?'},
+    {en:'My luggage is lost.',fr:'Mon bagage est perdu.',ex:'"My bag with all my hockey gear is lost!" → Mon sac avec tout mon équipement est perdu !'},
+    {en:'I have nothing to declare.',fr:'Je n\'ai rien à déclarer.',ex:'"I have nothing to declare — just sports equipment." → Rien à déclarer — juste de l\'équipement de sport.'},
+    {en:'I\'m here for a hockey tournament.',fr:'Je suis ici pour un tournoi de hockey.',ex:'"I\'m here for a hockey tournament — three days." → Je suis ici pour un tournoi de hockey — trois jours.'},
+    {en:'Reservation under [Name].',fr:'Réservation au nom de [Nom].',ex:'"Reservation under Dupont — Marc Dupont." → Réservation au nom de Dupont, Marc Dupont.'},
+    {en:'What time is check-out?',fr:'À quelle heure est le départ ?',ex:'"What time is check-out? We have a game at noon." → Le check-out c\'est quand ? On a un match à midi.'},
+    {en:'The WiFi isn\'t working.',fr:'Le WiFi ne fonctionne pas.',ex:'"The WiFi isn\'t working in room 204." → Le WiFi ne marche pas dans la chambre 204.'},
+    {en:'Can you drop me off here?',fr:'Vous pouvez me déposer ici ?',ex:'"Can you drop me off at the arena entrance?" → Vous pouvez me déposer à l\'entrée de l\'aréna ?'},
+    {en:'I need a taxi to the arena.',fr:'J\'ai besoin d\'un taxi pour l\'aréna.',ex:'"I need a taxi to the arena — game starts at 7." → Taxi pour l\'aréna — le match commence à 19h.'},
+    {en:'Can I extend my stay?',fr:'Je peux prolonger mon séjour ?',ex:'"We won — can I extend my stay one more night?" → On a gagné — je peux rester une nuit de plus ?'},
+    {en:'What\'s the excess baggage fee?',fr:'Quel est le supplément bagage ?',ex:'"What\'s the excess baggage fee for hockey sticks?" → C\'est combien pour les bâtons de hockey en excès ?'},
+    {en:'I missed my flight!',fr:'J\'ai raté mon vol !',ex:'"I missed my flight — can you rebook me?" → J\'ai raté mon vol — vous pouvez me rebooker ?'},
+    {en:'Can you rebook me?',fr:'Pouvez-vous me rebooker ?',ex:'"Can you rebook me on the next available flight?" → Vous pouvez me rebooker sur le prochain vol disponible ?'}
+  ]
+};
+
+const CS={hockey1:0,positions:0,locker:0,gamesit:0,restaurant:0,phone:0,travel:0};
+
+function flipCard(id){document.getElementById(id)?.classList.toggle('flipped');}
+
+function nextCard(knew,lesson){
+  const fc=document.getElementById('fc-'+lesson);
+  if(fc)fc.classList.remove('flipped');
+  CS[lesson]=(CS[lesson]+1)%CARDS[lesson].length;
+  updateCard(lesson);
+}
+
+function updateCard(lesson){
+  const c=CARDS[lesson][CS[lesson]];
+  const counter=document.getElementById('fc-counter-'+lesson);
+  const fc=document.getElementById('fc-'+lesson);
+  if(fc){
+    const front=fc.querySelector('.fc-face:not(.fc-back) .fc-word');
+    const back=fc.querySelector('.fc-back');
+    if(front)front.textContent=c.en;
+    if(back){
+      back.querySelector('.fc-word').textContent=c.fr;
+      back.querySelector('.fc-example').textContent=c.ex;
+    }
+  }
+  if(counter)counter.textContent=`${CS[lesson]+1} / ${CARDS[lesson].length}`;
+}
+
+// ── QUIZ DATA ──
+const QZ={
+  hockey1:{q:[
+    {q:'🏒 Ton coéquipier a la rondelle mais ne voit pas l\'adversaire dans son dos. Tu cries :',opts:['Shoot!','Man on!','I\'m open!','Clear it!'],c:1,x:'"Man on!" = adversaire derrière toi. L\'alerte numéro 1 sur la glace !'},
+    {q:'⚡ Personne n\'est sur ton coéquipier et il a le temps de contrôler. Tu cries :',opts:['Man on!','Get back!','Time!','Wheel!'],c:2,x:'"Time!" = tu as le temps, personne sur toi. Le contraire de "Man on!".'},
+    {q:'🥅 La rondelle est dans ta zone défensive — il faut l\'éloigner du danger. Tu cries :',opts:['Hold the line!','I\'m open!','Clear it!','Screen!'],c:2,x:'"Clear it!" = dégage ! Sors la rondelle de ta zone de danger.'},
+    {q:'🎯 Le coach veut que tu te places devant le gardien adverse pour le gêner. Il dit :',opts:['Clear it!','Screen the goalie!','Hold the blue line!','Dump and chase!'],c:1,x:'"Screen the goalie!" = cache le gardien pour gêner sa vision sur les tirs.'},
+    {q:'🔵 Ton équipe est en supériorité numérique (5 contre 4). En anglais c\'est :',opts:['Penalty kill','Power play','Overtime','Shootout'],c:1,x:'"Power play" = supériorité numérique. "Penalty kill" c\'est l\'inverse.'},
+    {q:'🚀 Un attaquant part seul face au gardien adverse. C\'est :',opts:['A slap shot','An icing','A breakaway','A face-off'],c:2,x:'"Breakaway" = échappée ! La situation la plus excitante du hockey.'},
+    {q:'🏒 Le coach demande un "dump and chase". Qu\'est-ce que ça veut dire ?',opts:['Tirer fort depuis la distance','Envoyer la rondelle dans la zone et la poursuivre','Reculer en défense','Bloquer le gardien'],c:1,x:'"Dump and chase" = envoyer la rondelle dans la zone adverse et foncer la récupérer.'},
+    {q:'🎽 Tu tires dans le haut du filet, sous la barre transversale. En argot hockey, c\'est :',opts:['Five hole','Back door','Top shelf','Tape to tape'],c:2,x:'"Top shelf" = sous la barre transversale. Expression classique utilisée dans toute la NHL.'}
+  ],i:0},
+  positions:{q:[
+    {q:'📋 Le joueur qui joue entre les deux ailiers et prend les mises au jeu s\'appelle :',opts:['Left wing','Defenseman','Center','Goalie'],c:2,x:'"Center" = centre. Il prend les face-offs et fait le lien entre les ailiers.'},
+    {q:'🥅 La zone semi-circulaire réservée au gardien devant le filet s\'appelle :',opts:['The slot','The crease','The boards','The net'],c:1,x:'"The crease" = demi-cercle du gardien. Entrer dedans peut annuler un but !'},
+    {q:'🎯 La zone de tir idéale directement devant le but s\'appelle :',opts:['The crease','The boards','The slot','The corners'],c:2,x:'"The slot" = couloir de tir. La majorité des buts partent de cette zone.'},
+    {q:'📍 La zone entre les deux lignes bleues s\'appelle :',opts:['Offensive zone','Defensive zone','Neutral zone','The slot'],c:2,x:'"Neutral zone" = zone neutre. Zone clé pour les transitions rapides.'},
+    {q:'🏆 Le joueur qui porte le "C" sur son maillot est :',opts:['Alternate captain','Captain','Coach','Center'],c:1,x:'"Captain" porte le "C" et est le seul à pouvoir contester les décisions arbitrales.'},
+    {q:'🎭 Un joueur combatif qui gagne les batailles dans les coins s\'appelle :',opts:['Sniper','Playmaker','Grinder','Enforcer'],c:2,x:'"Grinder" = joueur de travail combatif. Essentiel pour récupérer la rondelle dans les coins.'}
+  ],i:0},
+  locker:{q:[
+    {q:'🏠 Ton coéquipier rate un tir facile et est démoralisé. Tu lui dis :',opts:['That was terrible!','Shake it off! You got this!','You should have scored.','Next time shoot harder.'],c:1,x:'"Shake it off!" = secoue-toi, oublie ça ! Puis "You got this" = tu vas y arriver.'},
+    {q:'💪 Avant un tiers difficile, tu motives l\'équipe dans le vestiaire. Tu cries :',opts:['Shake it off!','Nice shot!','Let\'s go boys!','Good job!'],c:2,x:'"Let\'s go boys!" = allez les gars ! L\'expression de motivation numéro 1 dans les vestiaires.'},
+    {q:'🎉 Le gardien fait un arrêt incroyable. Qu\'est-ce que tu cries ?',opts:['Good job!','Great save!','Keep it up!','Let\'s go!'],c:1,x:'"Great save!" est spécifique au gardien. Beaucoup plus précis et enthousiaste que "Good job".'},
+    {q:'😔 Après une défaite difficile, tu consoles un coéquipier. Tu dis :',opts:['We\'ve got this!','Nice save!','We\'ll get them next time.','Keep it up!'],c:2,x:'"We\'ll get them next time" = on les aura la prochaine fois. Phrase de soutien classique.'},
+    {q:'🔥 Un coéquipier marque un beau but. Tu lui cries :',opts:['Good job!','You lit the lamp!','Dig deep!','Push through!'],c:1,x:'"You lit the lamp!" = tu as allumé la lumière (le voyant rouge du but). Expression hockey authentique !'}
+  ],i:0},
+  gamesit:{q:[
+    {q:'🎮 En infériorité numérique (4 vs 5), le coach crie la formation défensive :',opts:['Set up the umbrella!','Box it up!','Crash the net!','One-timer!'],c:1,x:'"Box it up!" = formation en carré pour le penalty kill. Défense serrée à 4 joueurs.'},
+    {q:'⚡ En supériorité numérique, le coach veut une formation d\'attaque étalée. Il dit :',opts:['Box it up!','Hang on!','Set up the umbrella!','Clear the zone!'],c:2,x:'"Set up the umbrella!" = formation parapluie en power play. Un défenseur en haut, quatre en bas.'},
+    {q:'🕐 Score égal après le 3e tiers. Le jeu continue en :',opts:['Penalty kill!','Regular time','Overtime — sudden death!','Shootout'],c:2,x:'"Overtime — sudden death!" = prolongation à mort subite. Le premier but gagne.'},
+    {q:'🥅 En tirs au but, le coach veut que tu vises en haut du filet sous la barre. Il dit :',opts:['Crash the net!','Go top shelf!','One-timer!','Bury it!'],c:1,x:'"Go top shelf!" = vise sous la barre transversale — la partie la plus difficile pour le gardien.'},
+    {q:'🛡️ 30 secondes restantes en penalty kill. Le coach crie pour encourager :',opts:['Set up the umbrella!','Move the puck!','Hang on!','Box it up!'],c:2,x:'"Hang on!" = tiens bon ! Utilisé pour encourager quand il reste peu de temps dans une situation difficile.'}
+  ],i:0},
+  restaurant:{q:[
+    {q:'🍽️ Le serveur demande "How would you like your steak cooked?" Il te demande :',opts:['Si tu veux du steak','Comment tu veux ton steak cuit','Si le steak est prêt','Combien de steaks'],c:1,x:'"How would you like it cooked?" = saignant (rare), à point (medium), bien cuit (well done).'},
+    {q:'💳 Tu veux payer. Qu\'est-ce que tu dis au serveur ?',opts:['The menu, please.','More water, please.','The bill, please.','It was delicious!'],c:2,x:'"The bill" = l\'addition. On peut aussi dire "Check, please!" en anglais américain.'},
+    {q:'🤝 Vous êtes 6 joueurs et chacun veut payer sa part. Tu demandes :',opts:['Keep the change.','Can we split the bill?','Is service included?','On the side, please.'],c:1,x:'"Split the bill" = partager l\'addition. Très courant après un repas d\'équipe !'},
+    {q:'🥗 Tu veux la sauce à part, pas mélangée à ta salade. Tu dis :',opts:['No sauce please.','Extra sauce.','On the side, please.','Without dressing.'],c:2,x:'"On the side" = à part. Utilisable pour n\'importe quel accompagnement.'},
+    {q:'💰 Le serveur te rend la monnaie, tu veux lui laisser un pourboire. Tu dis :',opts:['Give me the change.','Keep the change.','Split the change.','No change.'],c:1,x:'"Keep the change" = gardez la monnaie. La façon standard de donner un pourboire en payant cash.'},
+    {q:'🚨 Tu as une allergie alimentaire grave. Comment tu l\'exprimes ?',opts:['I don\'t like nuts.','I can\'t eat nuts.','I\'m allergic to nuts.','No nuts for me.'],c:2,x:'"I\'m allergic to..." est la formulation médicale correcte — prise au sérieux partout.'},
+    {q:'👋 Tu veux appeler le serveur. Qu\'est-ce que tu dis ?',opts:['Hey you!','Excuse me!','Come here!','Waiter!'],c:1,x:'"Excuse me!" est la façon polie d\'appeler un serveur. "Waiter!" seul peut paraître impoli.'},
+    {q:'🍱 Tu n\'as pas fini et tu veux emporter les restes. Tu demandes :',opts:['Pack it up.','Box please.','Can I get a doggy bag?','I want to keep it.'],c:2,x:'"Doggy bag" est l\'expression standard dans tous les restaurants anglophones.'}
+  ],i:0},
+  phone:{q:[
+    {q:'📞 L\'anglophone parle trop vite et tu ne comprends pas. Tu lui dis :',opts:['Stop talking!','I don\'t understand English.','Could you speak more slowly, please?','Can you write it?'],c:2,x:'"Could you speak more slowly?" est la formule polie parfaite. Fonctionne partout.'},
+    {q:'🏨 Tu appelles un hôtel pour la première fois. Comment tu commences ?',opts:['I want a room.','Hello, this is Marc.','Give me a room please.','I\'m calling!'],c:1,x:'"Hello, this is [Name]" = la façon standard de se présenter au téléphone en anglais.'},
+    {q:'🔁 Tu as entendu quelque chose mais tu n\'es pas sûr d\'avoir compris. Tu dis :',opts:['What?','Could you repeat that?','I don\'t speak English.','Louder please!'],c:1,x:'"Could you repeat that?" est la demande polie de répétition — très utile au téléphone !'},
+    {q:'📝 L\'agent te donne un numéro de confirmation long. Tu lui dis :',opts:['Go faster.','I don\'t need it.','Let me write that down.','Email me.'],c:2,x:'"Let me write that down." = laissez-moi noter ça. Très utile pour gagner du temps.'},
+    {q:'🏒 Tu veux réserver du temps de glace à la patinoire. Tu dis :',opts:['I want ice.','We need ice time.','Book the ice.','Reserve hockey.'],c:1,x:'"We need ice time" = on a besoin de temps de glace. L\'expression utilisée dans tous les arénas anglophones.'}
+  ],i:0},
+  travel:{q:[
+    {q:'✈️ L\'agent te demande "What\'s the purpose of your visit?" Il te demande :',opts:['Ta durée de séjour','L\'objet / la raison de ta visite','Ton adresse à l\'hôtel','Ton numéro de passeport'],c:1,x:'"Purpose of visit" = raison de ta venue. Réponse type : "I\'m here for a hockey tournament."'},
+    {q:'🛄 En arrivant à l\'hôtel, tu as une réservation. Tu dis au réceptionniste :',opts:['I need a room.','Reservation under Dupont.','I booked online.','Do you have rooms?'],c:1,x:'"Reservation under [Name]" = réservation au nom de... Formule standard à l\'hôtel dans tout le monde anglophone.'},
+    {q:'🚕 Dans le taxi, tu veux t\'arrêter à un endroit précis. Tu demandes :',opts:['Stop here!','I want to get out.','Can you drop me off here?','Park here please.'],c:2,x:'"Can you drop me off here?" = vous pouvez me déposer ici ? La formule polie pour demander un arrêt.'},
+    {q:'🛫 Tu as raté ta correspondance et tu cherches de l\'aide. Tu dis :',opts:['My flight is gone.','I missed my connecting flight!','The plane left without me.','Help, plane!'],c:1,x:'"I missed my connecting flight!" → clair et urgent pour tous les agents aéroportuaires.'},
+    {q:'🏨 Tu veux savoir à quelle heure quitter l\'hôtel. Tu demandes :',opts:['When do I leave?','What time is check-out?','When is breakfast?','What time is wake-up?'],c:1,x:'"What time is check-out?" = à quelle heure est le départ ? Essentiel pour organiser ta journée de match.'}
+  ],i:0}
+};
+
+function checkAns(btn,result,lesson){
+  const cont=btn.closest('.tab-content');
+  const opts=cont.querySelectorAll('.quiz-opt');
+  const fb=cont.querySelector('.quiz-fb');
+  const q=QZ[lesson].q[QZ[lesson].i];
+
+  opts.forEach(o=>{o.disabled=true;});
+  btn.classList.add(result);
+
+  if(result==='correct'){
+    fb.className='quiz-fb ok show';
+    fb.innerHTML='✅ <strong>Parfait !</strong> '+q.x;
+    speak(btn.textContent);
+  }else{
+    fb.className='quiz-fb fail show';
+    fb.innerHTML='❌ <strong>Pas tout à fait.</strong> '+q.x;
+    opts[q.c].classList.add('correct');
+  }
+
+  setTimeout(()=>{
+    QZ[lesson].i=(QZ[lesson].i+1)%QZ[lesson].q.length;
+    const nq=QZ[lesson].q[QZ[lesson].i];
+    const qq=cont.querySelector('.quiz-q');
+    if(qq)qq.textContent=nq.q;
+    opts.forEach((o,i)=>{
+      o.className='quiz-opt';o.disabled=false;
+      o.textContent=nq.opts[i]||'';
+      o.onclick=function(){checkAns(this,i===nq.c?'correct':'wrong',lesson);};
+    });
+    fb.classList.remove('show');
+  },2600);
+}
+
+// ── RING ANIMATION ──
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const r=document.getElementById('mainRing');
+    if(r)r.style.strokeDashoffset='295';
+  },500);
+});
+</script>
+</body>
+</html>
